@@ -2070,6 +2070,8 @@ document.getElementById('importBackupInput').addEventListener('change', function
 const SB_URL = 'https://eiskssfqimkeghzfzqvq.supabase.co';
 const SB_KEY = 'sb_publishable_9RiWOSzZ75uibhTVd5l8SQ_VoTF052R';
 const SESSION_KEY = 'KISHO_ORDERS_SESSION';
+const SESSION_COOKIE = 'KISHO_SESS';
+const LAST_EMAIL_KEY = 'KISHO_LAST_EMAIL';
 const SYNC_KINDS = ['restaurants', 'riders', 'orders', 'archive'];
 const SYNC = { base: {}, cursor: '1970-01-01T00:00:00+00:00', running: false, again: false, timer: null, poll: null, started: false, isAdmin: false, status: 'off', lastOk: 0 };
 let _session = null;
@@ -2105,14 +2107,36 @@ function setSyncStatus(s, msg) {
 }
 
 /* ---------- auth ---------- */
-function loadSession() {
-  try { const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); if (s && s.refresh && s.email) return s; } catch (e) {}
+function readCookie(name) {
+  try { const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)')); return m ? decodeURIComponent(m[1]) : null; } catch (e) { return null; }
+}
+function writeCookie(name, val) {
+  try {
+    if (val === null || val === undefined) document.cookie = name + '=; path=/; max-age=0; SameSite=Lax';
+    else document.cookie = name + '=' + encodeURIComponent(val) + '; path=/; max-age=31536000; SameSite=Lax';
+  } catch (e) {}
+}
+function parseSession(raw) {
+  try { const s = JSON.parse(raw || 'null'); if (s && s.refresh && s.email) return s; } catch (e) {}
   return null;
+}
+function loadSession() {
+  let s = null;
+  try { s = parseSession(localStorage.getItem(SESSION_KEY)); } catch (e) {}
+  if (!s) s = parseSession(readCookie(SESSION_COOKIE));
+  if (!s) return null;
+  /* keep both copies in step so clearing one storage does not log the user out */
+  try { if (localStorage.getItem(SESSION_KEY) !== JSON.stringify(s)) localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) {}
+  if (!readCookie(SESSION_COOKIE)) writeCookie(SESSION_COOKIE, JSON.stringify(s));
+  return s;
 }
 function saveSession(s) {
   _session = s;
   try { if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(SESSION_KEY); } catch (e) {}
+  writeCookie(SESSION_COOKIE, s ? JSON.stringify(s) : null);
 }
+function saveLastEmail(email) { try { localStorage.setItem(LAST_EMAIL_KEY, email || ''); } catch (e) {} }
+function loadLastEmail() { try { return localStorage.getItem(LAST_EMAIL_KEY) || ''; } catch (e) { return ''; } }
 function authFetch(path, body) {
   return fetch(SB_URL + '/auth/v1' + path, { method: 'POST', headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     .then(function(r) { return r.json().catch(function() { return {}; }).then(function(j) { return { status: r.status, json: j }; }); });
@@ -2121,12 +2145,22 @@ function sessionFromAuth(j) {
   return { access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (Number(j.expires_in) || 3600) * 1000, email: (j.user && j.user.email) || (_session && _session.email) || '' };
 }
 let _refreshing = null;
+/* another tab, or a page opened a moment earlier, may already have rotated the refresh token */
+function adoptNewerSession() {
+  const s = loadSession();
+  if (s && s.refresh && (!_session || s.refresh !== _session.refresh)) { _session = s; return true; }
+  return false;
+}
 function refreshSession() {
   if (_refreshing) return _refreshing;
+  if (adoptNewerSession()) return Promise.resolve(true);
   _refreshing = authFetch('/token?grant_type=refresh_token', { refresh_token: _session.refresh }).then(function(r) {
     _refreshing = null;
     if (r.status === 200 && r.json.access_token) { saveSession(sessionFromAuth(r.json)); return true; }
-    if (r.status === 400 || r.status === 401 || r.status === 403) { const e = new Error('auth'); e.auth = true; throw e; }
+    if (r.status === 400 || r.status === 401 || r.status === 403) {
+      if (adoptNewerSession()) return true;
+      const e = new Error('auth'); e.auth = true; throw e;
+    }
     throw new Error('refresh failed');
   }, function(err) { _refreshing = null; throw err; });
   return _refreshing;
@@ -2190,6 +2224,7 @@ function doSignIn() {
   authFetch('/token?grant_type=password', { email: email, password: pw }).then(function(r) {
     if (r.status === 200 && r.json.access_token) {
       saveSession(sessionFromAuth(r.json));
+      saveLastEmail(email);
       pwEl.value = '';
       startAfterLogin();
     } else { showAuth(authErrText(r), true); }
@@ -2209,6 +2244,7 @@ function doSignUp() {
     if (r.status === 200 || r.status === 201) {
       if (r.json && r.json.access_token) {
         saveSession(sessionFromAuth(r.json));
+        saveLastEmail(email);
         startAfterLogin();
       } else {
         showAuth('تم إنشاء الحساب ✅ دلوقتي افتح إيميلك واضغط على رابط التأكيد، وبعدين ارجع للتطبيق وهتدخل لوحدك.', false);
@@ -2335,7 +2371,10 @@ function syncNow() {
     SYNC.lastOk = Date.now();
     setSyncStatus('ok');
   }).catch(function(e) {
-    if (e && e.auth) { saveSession(null); SYNC.started = false; showAuth('انتهت الجلسة، ادخل تاني', true); return; }
+    if (e && e.auth) {
+      if (adoptNewerSession()) { setTimeout(syncNow, 500); return; }
+      saveSession(null); SYNC.started = false; showAuth('انتهت الجلسة، ادخل تاني', true); return;
+    }
     if (e && e.status === 403) { setSyncStatus('error', '⚠️ الحساب ده مش مسموحله'); return; }
     setSyncStatus((navigator.onLine === false || (e && /Failed to fetch|NetworkError|Load failed/i.test(String(e.message)))) ? 'offline' : 'error', e && e.status ? ('⚠️ مشكلة في المزامنة (' + e.status + ')') : undefined);
   }).then(function() {
@@ -2373,7 +2412,10 @@ function startAfterLogin() {
     clearInterval(SYNC.poll);
     SYNC.poll = setInterval(function() { if (document.visibilityState === 'visible') syncNow(); }, 20000);
   }).catch(function(e) {
-    if (e && e.auth) { saveSession(null); showAuth('انتهت الجلسة، ادخل تاني', true); return; }
+    if (e && e.auth) {
+      if (adoptNewerSession()) { setTimeout(startAfterLogin, 300); return; }
+      saveSession(null); showAuth('انتهت الجلسة، ادخل تاني', true); return;
+    }
     /* offline start with a saved session: work from the local copy */
     hideAuth();
     document.getElementById('acctBtn').style.display = '';
@@ -2467,6 +2509,7 @@ function authBoot() {
   document.getElementById('acctOut').addEventListener('click', doSignOut);
   document.getElementById('acctSync').addEventListener('click', function() { closeAcct(); syncNow(); });
   document.getElementById('acctAdd').addEventListener('click', addUser);
+  try { const le = loadLastEmail(); const ee = document.getElementById('authEmail'); if (le && ee && !ee.value) ee.value = le; } catch (e) {}
   if (hashRes === 'ok') { hideAuth(); startAfterLogin(); }
   else if (hashRes === 'error') showAuth('رابط التأكيد ده مش شغال (ممكن يكون استخدم قبل كده أو انتهت مدته). سجل دخول بالإيميل والباسورد، أو اطلب رسالة تأكيد جديدة.', true);
   else if (_session) { showAuth('جاري التحميل...', false); startAfterLogin(); }
