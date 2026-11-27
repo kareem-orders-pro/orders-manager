@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b0f19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>مدير الأوردرات PRO</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj4KICA8cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjMGIwZjE5Ii8+CiAgPHJlY3QgeD0iOCIgeT0iOCIgd2lkdGg9IjE3NiIgaGVpZ2h0PSIxNzYiIHJ4PSIzNiIgZmlsbD0iIzEzMWIyZSIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8dGV4dCB4PSI5NiIgeT0iMTAyIiBmb250LXNpemU9IjgyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7wn5u1PC90ZXh0PgogIDx0ZXh0IHg9Ijk2IiB5PSIxNjAiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmNTllMGIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UFJPPC90ZXh0Pgo8L3N2Zz4=">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj4KICA8cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjMGIwZjE5Ii8+CiAgPHJlY3QgeD0iOCIgeT0iOCIgd2lkdGg9IjE3NiIgaGVpZ2h0PSIxNzYiIHJ4PSIzNiIgZmlsbD0iIzEzMWIyZSIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8dGV4dCB4PSI5NiIgeT0iMTAyIiBmb250LXNpemU9IjgyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7wn5u1PC90ZXh0PgogIDx0ZXh0IHg9Ijk2IiB5PSIxNjAiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmNTllMGIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UFJPPC90ZXh0Pgo8L3N2Zz4=">
+<style>
+  :root {
+    --bg: #0b0f19;
+    --card: #131b2e;
+    --card2: #19233c;
+    --border: #263354;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --amber: #f59e0b;
+    --emerald: #10b981;
+    --blue: #3b82f6;
+    --purple: #8b5cf6;
+    --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Tahoma, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 95px; line-height: 1.5; }
+  button, input, select, textarea { font-family: inherit; font-size: 14px; outline: none; }
+  button, a.btn { cursor: pointer; border: none; transition: transform 0.1s, opacity 0.15s, border-color 0.15s; user-select: none; }
+  button:active, a.btn:active { transform: scale(0.97); }
+  button *, a.btn *, [data-action] * { pointer-events: none; }
+
+  .noscript-banner {
+    background: #dc2626; color: #fff; padding: 16px; text-align: center;
+    font-weight: 900; font-size: 15px; border-bottom: 3px solid #fbbf24;
+    line-height: 1.7;
+  }
+
+  .app-header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(11, 15, 25, 0.96);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 14px;
+  }
+  .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 960px; margin: 0 auto; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; box-shadow: 0 4px 14px rgba(245,158,11,0.3);
+  }
+  .brand-title { font-size: 17px; font-weight: 800; color: #fff; }
+  .brand-sub { font-size: 11px; color: var(--emerald); font-weight: 700; }
+  .header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 14px; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+  @media(min-width: 700px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 12px 14px;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+  .stat-val { font-size: 21px; font-weight: 900; }
+  .stat-sub { font-size: 11px; margin-top: 4px; font-weight: 700; }
+
+  .nav-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    background: var(--card); padding: 6px; border-radius: 16px;
+    border: 1px solid var(--border); margin-bottom: 14px;
+  }
+  .nav-tab {
+    padding: 10px 8px; border-radius: 12px; font-weight: 800; font-size: 13px;
+    background: transparent; color: var(--muted); text-align: center;
+  }
+  .nav-tab.active-rest { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b0f19; }
+  .nav-tab.active-rider { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; }
+  .nav-tab.active-arch { background: linear-gradient(135deg, #10b981, #059669); color: #0b0f19; }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px; background: var(--card);
+    padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border);
+  }
+  .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800;
+    background: var(--bg); color: var(--muted); border: 1px solid var(--border);
+  }
+  .filter-btn.active { background: var(--amber); color: #0b0f19; border-color: var(--amber); }
+
+  .search-input {
+    width: 100%; padding: 10px 13px; border-radius: 12px;
+    background: var(--card); border: 1px solid var(--border);
+    color: #fff; font-weight: 700; font-size: 13px; margin-bottom: 14px;
+  }
+  .search-input:focus { border-color: var(--amber); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 13px; border-radius: 11px; font-weight: 800; font-size: 13px;
+    text-decoration: none;
+  }
+  .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b0f19; }
+  .btn-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; }
+  .btn-wa { background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; }
+  .btn-rose { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+  .btn-dark { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
+  .btn-purple { background: rgba(139, 92, 246, 0.2); color: #ddd6fe; border: 1px solid rgba(139, 92, 246, 0.45); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+
+  /* Icon Tiles Grid (Restaurants & Riders Overview) */
+  .tiles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media(min-width: 640px) { .tiles-grid { grid-template-columns: repeat(3, 1fr); } }
+  .entity-tile {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    position: relative;
+  }
+  .entity-tile:hover { border-color: var(--amber); }
+  .entity-tile.rider-tile:hover { border-color: var(--blue); }
+  .entity-tile.settled { opacity: 0.72; border-color: rgba(16,185,129,0.45); }
+  .tile-avatar {
+    width: 56px; height: 56px; border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; margin-bottom: 2px;
+  }
+  .tile-avatar.rest { background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.38); }
+  .tile-avatar.rider { background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.38); }
+  .tile-name { font-size: 15px; font-weight: 900; color: #fff; line-height: 1.3; }
+  .tile-sub { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .tile-money {
+    width: 100%; padding: 6px 8px; border-radius: 10px;
+    background: var(--bg); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 900;
+  }
+
+  /* Detail Page View */
+  .detail-topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .cards-list { display: flex; flex-direction: column; gap: 14px; }
+  .entity-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+  .card-head {
+    padding: 14px; background: var(--card2);
+    border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .entity-title { font-size: 18px; font-weight: 900; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px;
+  }
+  .badge-active { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4); }
+  .badge-done { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.4); }
+  .badge-zone { background: rgba(59,130,246,0.18); color: #93c5fd; border: 1px solid rgba(59,130,246,0.35); }
+  .badge-pct { background: rgba(139,92,246,0.22); color: #ddd6fe; border: 1px solid rgba(139,92,246,0.45); }
+
+  .wa-bar {
+    padding: 10px 14px; background: rgba(37, 211, 102, 0.08);
+    border-bottom: 1px solid rgba(37, 211, 102, 0.22);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .wa-num { font-size: 13px; color: #86efac; font-weight: 800; }
+
+  .fin-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 12px 14px;
+  }
+  @media(min-width: 640px) { .fin-grid { grid-template-columns: repeat(4, 1fr); } }
+  .fin-box {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px;
+  }
+  .fin-box.highlight {
+    background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.4);
+  }
+  .fin-box.warn {
+    background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.4);
+  }
+  .fin-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .fin-num { font-size: 17px; font-weight: 900; margin-top: 2px; }
+  .fin-note { font-size: 10px; color: var(--muted); margin-top: 2px; font-weight: 700; }
+
+  .receipts-wrap {
+    padding: 12px 14px 16px; border-top: 1px solid var(--border);
+    background: rgba(11, 15, 25, 0.55);
+  }
+  .receipt-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 10px 12px; border-radius: 12px;
+    background: var(--card); border: 1px solid var(--border); margin-top: 8px;
+  }
+  .receipt-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+  .pay-tag {
+    padding: 2px 8px; border-radius: 7px; font-size: 11px; font-weight: 900;
+  }
+  .pay-cash { background: rgba(16,185,129,0.2); color: #34d399; }
+  .pay-visa { background: rgba(139,92,246,0.22); color: #c4b5fd; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0, 0, 0, 0.82);
+    display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; width: 100%; max-width: 480px;
+    max-height: 92vh; overflow-y: auto; padding: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-title { font-size: 17px; font-weight: 900; color: #fff; }
+  .form-group { margin-bottom: 12px; }
+  .form-label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+  .form-input {
+    width: 100%; padding: 11px 12px; border-radius: 11px;
+    background: var(--bg); border: 1px solid var(--border);
+    color: #fff; font-weight: 700; font-size: 14px;
+  }
+  .form-input:focus { border-color: var(--amber); }
+  .chips-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip {
+    padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 800;
+    background: var(--bg); color: var(--muted); border: 1px solid var(--border);
+  }
+  .chip:hover, .chip.active { background: var(--amber); color: #0b0f19; border-color: var(--amber); }
+  .pay-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pay-opt {
+    padding: 11px; border-radius: 12px; font-weight: 900; text-align: center;
+    background: var(--bg); color: var(--muted); border: 2px solid var(--border);
+  }
+  .pay-opt.active-cash { background: rgba(16,185,129,0.18); color: #34d399; border-color: #10b981; }
+  .pay-opt.active-visa { background: rgba(139,92,246,0.18); color: #c4b5fd; border-color: #8b5cf6; }
+
+  .toast-bar {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    z-index: 200; background: #1e293b; color: #fff;
+    border: 1px solid #475569; padding: 11px 16px; border-radius: 14px;
+    font-weight: 800; font-size: 13px; display: none; align-items: center; gap: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: max-content; max-width: 92vw;
+  }
+  .toast-bar.show { display: flex; }
+
+  .sync-chip { font-size: 11px; font-weight: 700; margin-inline-end: 6px; align-self: center; white-space: nowrap; }
+  .auth-overlay { position: fixed; inset: 0; z-index: 9999; background: #0b0f19; display: none; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+  .auth-box { width: 100%; max-width: 380px; margin: auto; background: #131b2e; border: 1px solid #263354; border-radius: 18px; padding: 22px; color: #f8fafc; }
+  .auth-box h2 { margin: 0 0 4px; font-size: 20px; }
+  .auth-box p { margin: 0 0 14px; color: #94a3b8; font-size: 13px; }
+  .auth-box input { width: 100%; box-sizing: border-box; margin: 0 0 10px; padding: 12px; border-radius: 10px; border: 1px solid #263354; background: #0b0f19; color: #f8fafc; font-size: 16px; direction: ltr; text-align: left; }
+  .auth-box button { width: 100%; padding: 12px; border-radius: 10px; border: 0; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 2px; }
+  .auth-in { background: #f59e0b; color: #1a1205; }
+  .auth-up { background: transparent; color: #94a3b8; border: 1px solid #263354 !important; }
+  .auth-msg { min-height: 20px; font-size: 14px; font-weight: 700; margin: 6px 0 8px; line-height: 1.6; }
+  .auth-hint { margin: 10px 0 0; font-size: 12px; color: #94a3b8; line-height: 1.6; }
+  .auth-resend { display: none; margin-top: 8px; background: #19233c; color: #f8fafc; border: 1px solid #263354 !important; font-size: 13px !important; padding: 9px !important; }
+  .acct-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #263354; font-size: 13px; direction: ltr; }
+  .acct-x { width: auto !important; padding: 4px 10px !important; background: #3b1620; color: #fb7185; font-size: 12px !important; margin: 0 !important; }
+</style>
+</head>
+<body>
+
+<noscript>
+  <div class="noscript-banner">
+    ⚠️ تنبيه مهم: أنت فاتح الملف بعارض الملفات العادي (HTML Viewer) اللي بيوقف كل الزراير!<br>
+    اضغط على الـ 3 نقط (⋮) فوق واختار "فتح في Chrome / Open with Chrome" عشان كل الزراير والواتساب يشتغلوا معاك فوراً!
+  </div>
+</noscript>
+
+<header class="app-header">
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-icon">🛵</div>
+      <div>
+        <div class="brand-title">مدير الأوردرات PRO</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="syncChip" class="sync-chip"></span>
+      <button type="button" id="acctBtn" class="btn btn-dark btn-sm" style="display:none">👤</button>
+      <button type="button" class="btn btn-amber btn-sm" data-action="open-receipt">+ ريسيت</button>
+      <button type="button" class="btn btn-dark btn-sm" data-action="open-backup-modal">💾 النسخ الاحتياطي</button>
+    </div>
+  </div>
+</header>
+
+
+<div id="authOverlay" class="auth-overlay">
+  <div class="auth-box">
+    <h2>🛵 مدير الأوردرات PRO</h2>
+    <p>ادخل بحسابك عشان بياناتك تظهر على كل أجهزتك.</p>
+    <input id="authEmail" type="email" autocomplete="username" placeholder="الإيميل">
+    <input id="authPass" type="password" autocomplete="current-password" placeholder="الباسورد">
+    <div id="authMsg" class="auth-msg"></div>
+    <button type="button" id="authBtnIn" class="auth-in">دخول</button>
+    <button type="button" id="authBtnUp" class="auth-up" style="margin-top:8px">إنشاء حساب جديد (للإيميلات المسموحة بس)</button>
+    <button type="button" id="authResend" class="auth-resend">📧 ابعتهالي تاني (رسالة التأكيد)</button>
+    <p class="auth-hint">أول مرة: اكتب الإيميل + باسورد جديد (8 حروف على الأقل) في الخانتين اللي فوق، وبعدين اضغط "إنشاء حساب جديد". هتجيلك رسالة تأكيد على الإيميل، افتحها واضغط الرابط، وهتدخل التطبيق على طول.</p>
+  </div>
+</div>
+<div id="acctOverlay" class="auth-overlay" style="background:rgba(0,0,0,.7)">
+  <div class="auth-box">
+    <h2>👤 الحساب</h2>
+    <p id="acctEmail" style="direction:ltr;text-align:left"></p>
+    <p id="acctInfo"></p>
+    <button type="button" id="acctSync" class="auth-in" style="margin-bottom:8px">🔄 زامن دلوقتي</button>
+    <div id="acctAdmin" style="display:none;margin:10px 0">
+      <p style="margin-bottom:6px">الحسابات المسموحة (مشرفينك):</p>
+      <div id="acctUsers"></div>
+      <input id="acctNewEmail" type="email" placeholder="إيميل مشرف جديد" style="margin-top:10px">
+      <button type="button" id="acctAdd" class="auth-up">إضافة إيميل</button>
+    </div>
+    <button type="button" id="acctOut" class="auth-up" style="margin-top:8px;color:#fb7185">تسجيل الخروج</button>
+    <button type="button" id="acctClose" class="auth-up" style="margin-top:8px">إغلاق</button>
+  </div>
+</div>
+<main class="container">
+  <section class="stats-grid" id="statsGrid"><div class="stat-card"><div class="stat-label">أوردرات نشطة حالياً</div><div class="stat-val" style="color:#fff;">0 <span style="font-size:12px;color:var(--muted);">أوردر</span></div><div class="stat-sub" style="color:var(--amber);">0 كاش | 0 فيزا</div></div><div class="stat-card"><div class="stat-label">صافي المطلوب من الطيارين</div><div class="stat-val" style="color:var(--blue);">0 <span style="font-size:12px;">ج.م</span></div><div class="stat-sub" style="color:var(--muted);">كاش 0 - خدماتهم 0</div></div><div class="stat-card"><div class="stat-label">صافي مستحق للمطاعم</div><div class="stat-val" style="color:var(--amber);">0 <span style="font-size:12px;">ج.م</span></div><div class="stat-sub" style="color:var(--muted);">كاش 0 - خدمات 0</div></div><div class="stat-card"><div class="stat-label">صافي ربحك كمدير (70%)</div><div class="stat-val" style="color:var(--emerald);">0 <span style="font-size:12px;">ج.م</span></div><div class="stat-sub" style="color:var(--emerald);">نسبة الطيار: 30%</div></div></section>
+
+  <nav class="nav-tabs">
+    <button type="button" class="nav-tab" id="tabRestBtn" data-action="switch-tab" data-tab="restaurants">🍔 المطاعم</button>
+    <button type="button" class="nav-tab active-rider" id="tabRiderBtn" data-action="switch-tab" data-tab="riders">🛵 الطيارين</button>
+    <button type="button" class="nav-tab" id="tabArchBtn" data-action="switch-tab" data-tab="archive">🗄️ سجل التصفير</button>
+  </nav>
+
+  <div id="contentArea"><div class="toolbar"><div class="filter-group"><button type="button" class="filter-btn active" data-action="set-filter" data-filter="all">الكل</button><button type="button" class="filter-btn " data-action="set-filter" data-filter="unsettled">🔥 لسه متحاسبوش</button><button type="button" class="filter-btn " data-action="set-filter" data-filter="settled">✅ متصفرين</button></div><button type="button" class="btn btn-blue btn-sm" data-action="open-add-rider">+ إضافة طيار جديد</button></div><input type="search" class="search-input" id="entitySearchInput" value="" placeholder="🔍 ابحث باسم الطيار أو المنطقة..."><div class="tiles-grid"><div class="entity-tile rider-tile settled" data-action="open-rider-detail" data-id="d1"><div class="tile-avatar rider">🛵</div><div class="tile-name">أحمد كابو</div><div class="tile-sub">📍 الحصري, الحي الأول, غرب سوميد</div><span class="badge badge-done">متصفر ✅</span><div class="tile-money" style="color:#34d399;">0 ج.م</div><div class="tile-sub">اضغط لفتح صفحة الطيار ⬅️</div></div><div class="entity-tile rider-tile settled" data-action="open-rider-detail" data-id="d2"><div class="tile-avatar rider">🛵</div><div class="tile-name">محمود شيكا</div><div class="tile-sub">📍 الشيخ زايد, درة, الحي المتميز</div><span class="badge badge-done">متصفر ✅</span><div class="tile-money" style="color:#34d399;">0 ج.م</div><div class="tile-sub">اضغط لفتح صفحة الطيار ⬅️</div></div><div class="entity-tile rider-tile settled" data-action="open-rider-detail" data-id="d3"><div class="tile-avatar rider">🛵</div><div class="tile-name">كريم طارق</div><div class="tile-sub">📍 حدائق أكتوبر, الحصري, البشاير</div><span class="badge badge-done">متصفر ✅</span><div class="tile-money" style="color:#34d399;">0 ج.م</div><div class="tile-sub">اضغط لفتح صفحة الطيار ⬅️</div></div></div></div>
+</main>
+
+<!-- Modal: Add / Edit Receipt -->
+<div class="modal-backdrop" id="receiptModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title" id="rcModalTitle">🧾 تسجيل ريسيت جديد</div>
+      <button type="button" class="btn btn-dark btn-sm" data-action="close-modal" data-modal="receiptModal">✕</button>
+    </div>
+    <input type="hidden" id="rcId">
+    <div class="form-group">
+      <label class="form-label">المطعم</label>
+      <select class="form-input" id="rcRestId"></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">نوع الدفع (كاش أو فيزا)</label>
+      <div class="pay-toggle">
+        <button type="button" class="pay-opt active-cash" id="btnPayCash" data-action="set-pay-type" data-pay="cash">💵 أوردر كاش</button>
+        <button type="button" class="pay-opt" id="btnPayVisa" data-action="set-pay-type" data-pay="visa">💳 أوردر فيزا (Credit)</button>
+      </div>
+    </div>
+    <div class="form-group" id="cashAmountWrap">
+      <label class="form-label">مبلغ الريسيت كاش (ج.م)</label>
+      <input type="number" inputmode="decimal" min="0" step="any" class="form-input" id="rcCashAmount" placeholder="مثلاً: 450">
+    </div>
+    <div class="form-group">
+      <label class="form-label">العنوان / الزون (بيفلتر الطيارين تلقائياً)</label>
+      <input type="text" class="form-input" id="rcZone" placeholder="اكتب المنطقة أو اختار من تحت...">
+      <div class="chips-row" id="zoneChips"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">الطيار المستلم للأوردر</label>
+      <select class="form-input" id="rcRiderId"></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" id="rcFeeLabel">قيمة الخدمة كاملة على المطعم (ج.م)</label>
+      <input type="number" inputmode="decimal" min="0" step="any" class="form-input" id="rcFee" placeholder="مثلاً: 40">
+      <div class="chips-row">
+        <button type="button" class="chip" data-action="set-fee" data-val="20">20 ج</button>
+        <button type="button" class="chip" data-action="set-fee" data-val="30">30 ج</button>
+        <button type="button" class="chip" data-action="set-fee" data-val="40">40 ج</button>
+        <button type="button" class="chip" data-action="set-fee" data-val="50">50 ج</button>
+        <button type="button" class="chip" data-action="set-fee" data-val="60">60 ج</button>
+        <button type="button" class="chip" data-action="set-fee" data-val="70">70 ج</button>
+        <button type="button" class="chip" data-action="set-fee" data-val="80">80 ج</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">خدمة الطيار — المبلغ اللي يتخصم على الطيار (ج.م) 🛵</label>
+      <input type="number" inputmode="decimal" min="0" step="any" class="form-input" id="rcRiderFee" placeholder="اكتب المبلغ بالجنيه، مثلاً: 30">
+      <div class="chips-row">
+        <button type="button" class="chip" data-action="set-rider-fee" data-val="10">10 ج</button>
+        <button type="button" class="chip" data-action="set-rider-fee" data-val="15">15 ج</button>
+        <button type="button" class="chip" data-action="set-rider-fee" data-val="20">20 ج</button>
+        <button type="button" class="chip" data-action="set-rider-fee" data-val="25">25 ج</button>
+        <button type="button" class="chip" data-action="set-rider-fee" data-val="30">30 ج</button>
+        <button type="button" class="chip" data-action="set-rider-fee" data-val="40">40 ج</button>
+      </div>
+      <div id="rcProfitPreview" style="margin-top:8px;font-size:12px;color:var(--muted);font-weight:800;"></div>
+    </div>
+    <div style="display:flex; gap:8px; margin-top:16px;">
+      <button type="button" class="btn btn-amber" style="flex:1; padding:12px;" data-action="save-receipt">✅ حفظ الريسيت</button>
+      <button type="button" class="btn btn-dark" data-action="close-modal" data-modal="receiptModal">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add / Edit Restaurant -->
+<div class="modal-backdrop" id="restModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">🍔 بيانات المطعم والفرع</div>
+      <button type="button" class="btn btn-dark btn-sm" data-action="close-modal" data-modal="restModal">✕</button>
+    </div>
+    <input type="hidden" id="restEditId">
+    <div class="form-group">
+      <label class="form-label">اسم المطعم / الفرع</label>
+      <input type="text" class="form-input" id="restName" placeholder="مثلاً: ديب اند ديب - الحصري">
+    </div>
+    <div class="form-group">
+      <label class="form-label">رقم واتساب الفرع (عشان يحولك عليه مباشرة بضغطة إنتر)</label>
+      <input type="tel" class="form-input" id="restPhone" placeholder="مثلاً: 01012345678">
+    </div>
+    <div style="display:flex; gap:8px; margin-top:16px;">
+      <button type="button" class="btn btn-amber" style="flex:1; padding:12px;" data-action="save-rest">✅ حفظ المطعم</button>
+      <button type="button" class="btn btn-dark" data-action="close-modal" data-modal="restModal">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add / Edit Rider -->
+<div class="modal-backdrop" id="riderModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">🛵 بيانات الطيار</div>
+      <button type="button" class="btn btn-dark btn-sm" data-action="close-modal" data-modal="riderModal">✕</button>
+    </div>
+    <input type="hidden" id="riderEditId">
+    <div class="form-group">
+      <label class="form-label">اسم الطيار</label>
+      <input type="text" class="form-input" id="riderName" placeholder="مثلاً: أحمد كابو">
+    </div>
+    <div class="form-group">
+      <label class="form-label">رقم تليفون وواتساب الطيار</label>
+      <input type="tel" class="form-input" id="riderPhone" placeholder="مثلاً: 01123456789">
+    </div>
+    <div class="form-group">
+      <label class="form-label">المناطق اللي بيغطيها (افصل بينهم بفاصلة)</label>
+      <input type="text" class="form-input" id="riderZones" placeholder="الحصري, الشيخ زايد, الحي الأول">
+    </div>
+    
+    <div style="display:flex; gap:8px; margin-top:16px;">
+      <button type="button" class="btn btn-blue" style="flex:1; padding:12px;" data-action="save-rider">✅ حفظ الطيار</button>
+      <button type="button" class="btn btn-dark" data-action="close-modal" data-modal="riderModal">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Backup & Install -->
+<div class="modal-backdrop" id="backupModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">💾 نسخة احتياطية للبيانات</div>
+      <button type="button" class="btn btn-dark btn-sm" data-action="close-modal" data-modal="backupModal">✕</button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px; font-size:13px;">
+      <button type="button" class="btn btn-amber" style="padding:12px;" data-action="export-backup">⬇️ تحميل نسخة احتياطية من الحسابات (JSON)</button>
+      <label class="btn btn-blue" style="padding:12px; text-align:center;">
+        ⬆️ استرجاع نسخة احتياطية محفوظة
+        <input type="file" id="importBackupInput" accept=".json,application/json" style="display:none;">
+      </label>
+      <div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.35); padding:12px; border-radius:12px;">
+        <div style="font-weight:900; color:#fbbf24; margin-bottom:4px;">📌 تثبيته كأيقونة أبلكيشن بره على الشاشة:</div>
+        <div>• من <b>Google Chrome</b> اضغط على <b>الـ 3 نقط (⋮)</b> فوق واختار <b>"الإضافة إلى الشاشة الرئيسية"</b>.</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; margin-top:14px;">
+      <button type="button" class="btn btn-dark" style="flex:1; padding:11px;" data-action="close-modal" data-modal="backupModal">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast-bar" id="toastBar">
+  <span id="toastMsg">تم الحفظ</span>
+  <button type="button" class="btn btn-amber btn-sm" id="toastUndoBtn" style="display:none;" data-action="undo-last">تراجع ↩️</button>
+</div>
+
+<script>
+const STORAGE_KEY = 'KISHO_ORDERS_PRO_V6';
+const MSG_MAX_LINES = 60;
+const PAGE_SIZE = 100;
+const COMMON_ZONES = ['الحصري', 'الشيخ زايد', 'الحي الأول', 'الحي المتميز', 'حدائق أكتوبر', 'درة', 'غرب سوميد', 'البشاير'];
+
+let state = {
+  tab: 'restaurants',
+  selectedRestId: null,
+  selectedRiderId: null,
+  filter: 'all',
+  sort: 'default',
+  searchQuery: '',
+  limit: PAGE_SIZE,
+  payType: 'cash',
+  restaurants: [],
+  riders: [],
+  orders: [],
+  archive: []
+};
+
+let undoSnapshot = null;
+
+function escHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function roundMoney(n) {
+  n = Number(n);
+  if (!isFinite(n)) return 0;
+  return Math.round(n * 100) / 100;
+}
+
+function num(v) {
+  const n = Number(v);
+  return isFinite(n) ? n : 0;
+}
+
+let _idSeq = 0;
+function newId(prefix) {
+  _idSeq++;
+  return prefix + Date.now().toString(36) + '_' + _idSeq.toString(36) + Math.floor(Math.random() * 1296).toString(36);
+}
+
+/* Migration: old percentage model -> fixed EGP per receipt */
+function migrateData(d) {
+  const globalPct = (typeof d.riderPct === 'number' && isFinite(d.riderPct)) ? d.riderPct : 50;
+  const riders = (d.riders || []).map(function(r) {
+    return { id: String(r.id), name: String(r.name == null ? '' : r.name), phone: String(r.phone == null ? '' : r.phone), zones: String(r.zones == null ? '' : r.zones), _pct: r.customPct };
+  });
+  const pctMap = Object.create(null);
+  riders.forEach(function(r) {
+    const c = r._pct;
+    pctMap[r.id] = (c !== null && c !== undefined && c !== '' && isFinite(Number(c))) ? Number(c) : globalPct;
+    delete r._pct;
+  });
+  const orders = (d.orders || []).map(function(o) {
+    if (Array.isArray(o)) {
+      return { id: String(o[0]), restId: String(o[1]), riderId: String(o[2]), type: o[3] === 1 ? 'visa' : 'cash', cash: num(o[4]), fee: num(o[5]), riderFee: num(o[6]), zone: String(o[7] == null ? '' : o[7]), time: String(o[8] == null ? '' : o[8]), restSettled: !!o[9], riderSettled: !!o[10] };
+    }
+    const fee = num(o.fee);
+    let rf;
+    if (o.riderFee === undefined || o.riderFee === null || o.riderFee === '' || !isFinite(Number(o.riderFee))) {
+      const pct = (o.riderId in pctMap) ? pctMap[o.riderId] : globalPct;
+      rf = roundMoney(fee * (pct / 100));
+    } else {
+      rf = num(o.riderFee);
+    }
+    return { id: String(o.id), restId: String(o.restId), riderId: String(o.riderId), type: o.type === 'visa' ? 'visa' : 'cash', cash: o.type === 'visa' ? 0 : num(o.cash), fee: fee, riderFee: rf, zone: String(o.zone == null ? '' : o.zone), time: String(o.time == null ? '' : o.time), restSettled: !!o.restSettled, riderSettled: !!o.riderSettled };
+  });
+  return {
+    restaurants: (d.restaurants || []).map(function(r) { return { id: String(r.id), name: String(r.name == null ? '' : r.name), phone: String(r.phone == null ? '' : r.phone) }; }),
+    riders: riders,
+    orders: orders,
+    archive: Array.isArray(d.archive) ? d.archive : []
+  };
+}
+
+function isValidData(p) {
+  return p && Array.isArray(p.restaurants) && Array.isArray(p.riders) && Array.isArray(p.orders);
+}
+
+function applyLoaded(p) {
+  const clean = migrateData(p);
+  state.restaurants = clean.restaurants;
+  state.riders = clean.riders;
+  state.orders = clean.orders;
+  state.archive = clean.archive;
+  if (p.sb && typeof p.sb === 'object') { SYNC.base = p.sb; SYNC.cursor = p.sbc || SYNC.cursor; }
+  if (p.tab === 'restaurants' || p.tab === 'riders' || p.tab === 'archive') state.tab = p.tab;
+  state.selectedRestId = null;
+  state.selectedRiderId = null;
+  state.searchQuery = '';
+  state.filter = 'all';
+}
+
+/* Compact format for storage (keeps localStorage small for big data) */
+function serializeState() {
+  const orders = state.orders.map(function(o) {
+    return [o.id, o.restId, o.riderId, o.type === 'visa' ? 1 : 0, o.cash, o.fee, o.riderFee, o.zone, o.time, o.restSettled ? 1 : 0, o.riderSettled ? 1 : 0];
+  });
+  return JSON.stringify({ v: 7, savedAt: Date.now(), tab: state.tab, restaurants: state.restaurants, riders: state.riders, orders: orders, archive: state.archive, sb: SYNC.base, sbc: SYNC.cursor });
+}
+
+let _loadedTs = 0;
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (isValidData(parsed)) { applyLoaded(parsed); _loadedTs = Number(parsed.savedAt) || 1; return; }
+    }
+  } catch (e) {}
+  try {
+    const emb = document.getElementById('embeddedAppState');
+    if (emb && emb.textContent.trim()) {
+      const parsedEmb = JSON.parse(emb.textContent);
+      if (isValidData(parsedEmb)) applyLoaded(parsedEmb);
+    }
+  } catch (e) {}
+}
+
+/* Large data does not fit localStorage (about 5MB), so a copy also lives in IndexedDB */
+function idbOpen() {
+  return new Promise(function(resolve, reject) {
+    try {
+      const req = indexedDB.open('KISHO_ORDERS_DB', 1);
+      req.onupgradeneeded = function() { req.result.createObjectStore('kv'); };
+      req.onsuccess = function() { resolve(req.result); };
+      req.onerror = function() { reject(req.error); };
+    } catch (e) { reject(e); }
+  });
+}
+function idbPut(str) {
+  return idbOpen().then(function(db) {
+    return new Promise(function(resolve, reject) {
+      const tx = db.transaction('kv', 'readwrite');
+      tx.objectStore('kv').put(str, 'state');
+      tx.oncomplete = function() { db.close(); resolve(); };
+      tx.onerror = function() { db.close(); reject(tx.error); };
+      tx.onabort = function() { db.close(); reject(tx.error); };
+    });
+  });
+}
+function idbGet() {
+  return idbOpen().then(function(db) {
+    return new Promise(function(resolve, reject) {
+      const rq = db.transaction('kv', 'readonly').objectStore('kv').get('state');
+      rq.onsuccess = function() { db.close(); resolve(rq.result); };
+      rq.onerror = function() { db.close(); reject(rq.error); };
+    });
+  });
+}
+function loadFromIdb() {
+  return idbGet().then(function(str) {
+    if (!str) return;
+    const p = JSON.parse(str);
+    if (isValidData(p) && (Number(p.savedAt) || 0) > _loadedTs) {
+      applyLoaded(p);
+      _loadedTs = Number(p.savedAt) || 1;
+      invalidateCache();
+      renderAll();
+    }
+  }).catch(function() {});
+}
+
+let _saveTimer = null;
+let _dirty = false;
+function persistNow() {
+  clearTimeout(_saveTimer);
+  _saveTimer = null;
+  if (!_dirty) return;
+  _dirty = false;
+  const str = serializeState();
+  let lsOk = true, idbOk = true;
+  try { localStorage.setItem(STORAGE_KEY, str); } catch (e) { lsOk = false; try { localStorage.removeItem(STORAGE_KEY); } catch (e2) {} }
+  _loadedTs = Date.now();
+  idbPut(str).catch(function() {
+    idbOk = false;
+    if (!lsOk) showToast('⚠️ مش قادر أحفظ البيانات في المتصفح! نزّل نسخة احتياطية (💾) دلوقتي', false);
+  });
+}
+function schedulePersist() {
+  _dirty = true;
+  syncSoon();
+  if (_saveTimer) return;
+  _saveTimer = setTimeout(persistNow, 300);
+}
+window.addEventListener('pagehide', persistNow);
+document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'hidden') persistNow(); });
+
+function saveData() {
+  invalidateCache();
+  schedulePersist();
+  renderAll();
+}
+
+function takeSnapshot(msg) {
+  undoSnapshot = JSON.stringify({
+    orders: state.orders,
+    archive: state.archive,
+    restaurants: state.restaurants,
+    riders: state.riders
+  });
+  showToast(msg, true);
+}
+
+function undoLastAction() {
+  if (!undoSnapshot) return;
+  const snap = JSON.parse(undoSnapshot);
+  state.orders = snap.orders;
+  state.archive = snap.archive;
+  state.restaurants = snap.restaurants;
+  state.riders = snap.riders;
+  undoSnapshot = null;
+  saveData();
+  showToast('تم التراجع واسترجاع البيانات فوراً ✅', false);
+}
+
+function showToast(msg, withUndo) {
+  const bar = document.getElementById('toastBar');
+  document.getElementById('toastMsg').textContent = msg;
+  document.getElementById('toastUndoBtn').style.display = withUndo ? 'inline-flex' : 'none';
+  bar.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(function() {
+    bar.classList.remove('show');
+  }, 5000);
+}
+
+function formatWA(phone) {
+  let clean = String(phone || '').replace(/\D/g, '');
+  if (!clean) return '';
+  if (clean.startsWith('01')) clean = '2' + clean;
+  else if (!clean.startsWith('20') && clean.length === 10) clean = '20' + clean;
+  return clean;
+}
+
+function copyTextFallback(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    showToast('تم نسخ الكشف جاهز للصق في واتساب 📋✅', false);
+  } catch (e) {
+    showToast('تعذر النسخ التلقائي', false);
+  }
+}
+
+function buildRestMessage(restId) {
+  const r = state.restaurants.find(function(x) { return x.id === restId; });
+  if (!r) return '';
+  const st = calcRestStats(restId);
+  const netLine = st.net >= 0
+    ? '✅ *الصافي ليكم (هندفعه للمطعم):* ' + st.net + ' ج.م'
+    : '⚠️ *الصافي عليكم (مطلوب من المطعم لصالحنا):* ' + Math.abs(st.net) + ' ج.م';
+
+  const riderById = new Map(state.riders.map(function(d) { return [d.id, d]; }));
+  const lines = st.active.slice(0, MSG_MAX_LINES).map(function(o, i) {
+    const rd = riderById.get(o.riderId);
+    const payTxt = o.type === 'cash' ? ('كاش ' + o.cash + 'ج') : 'فيزا (0 كاش)';
+    return (i + 1) + '. [' + payTxt + '] منطقة: ' + o.zone + ' | خدمة: ' + o.fee + 'ج | طيار: ' + (rd ? rd.name : '-');
+  }).join('\n');
+
+  return '🧾 *كشف تقفيل حساب مطعم: ' + r.name + '*\n' +
+    '━━━━━━━━━━━━━━\n' +
+    '📦 *إجمالي الأوردرات:* ' + st.count + ' أوردر (' + st.cashCount + ' كاش + ' + st.visaCount + ' فيزا)\n' +
+    '💵 *إجمالي الكاش المحصل:* ' + st.totalCash + ' ج.م\n' +
+    '🛵 *إجمالي الخدمات (كاش وفيزا):* ' + st.totalFees + ' ج.م\n' +
+    '━━━━━━━━━━━━━━\n' +
+    netLine + '\n' +
+    '━━━━━━━━━━━━━━\n' +
+    '📋 *تفاصيل الريسيتات:*\n' +
+    (lines || 'لا توجد أوردرات نشطة') +
+    (st.active.length > MSG_MAX_LINES ? '\n... و' + (st.active.length - MSG_MAX_LINES) + ' أوردر كمان (الإجماليات فوق شاملة كل الأوردرات)' : '');
+}
+
+function buildRiderMessage(riderId) {
+  const d = state.riders.find(function(x) { return x.id === riderId; });
+  if (!d) return '';
+  const st = calcRiderStats(riderId);
+  const netLine = st.netToPayManager >= 0
+    ? '💰 *الصافي المطلوب منك (هتدفعه للإدارة):* ' + st.netToPayManager + ' ج.م'
+    : '✅ *الصافي ليك عند الإدارة (هتقبضه):* ' + Math.abs(st.netToPayManager) + ' ج.م';
+
+  const restById = new Map(state.restaurants.map(function(x) { return [x.id, x]; }));
+  const lines = st.active.slice(0, MSG_MAX_LINES).map(function(o, i) {
+    const r = restById.get(o.restId);
+    const payTxt = o.type === 'cash' ? ('كاش: ' + o.cash + 'ج') : 'فيزا';
+    return (i + 1) + '. ' + (r ? r.name : '-') + ' (' + o.zone + ') | ' + payTxt + ' | خدمتك: ' + roundMoney(o.riderFee) + 'ج';
+  }).join('\n');
+
+  return '🛵 *كشف حساب الطيار: ' + d.name + '*\n' +
+    '━━━━━━━━━━━━━━\n' +
+    '📦 *عدد الأوردرات:* ' + st.count + ' أوردر (' + st.cashCount + ' كاش + ' + st.visaCount + ' فيزا)\n' +
+    '💵 *إجمالي الكاش اللي في عهدتك:* ' + st.totalCash + ' ج.م\n' +
+    '🎁 *إجمالي خدماتك:* ' + st.riderShare + ' ج.م\n' +
+    '━━━━━━━━━━━━━━\n' +
+    netLine + '\n' +
+    '━━━━━━━━━━━━━━\n' +
+    '📋 *تفاصيل الأوردرات:*\n' +
+    (lines || 'لا توجد أوردرات نشطة') +
+    (st.active.length > MSG_MAX_LINES ? '\n... و' + (st.active.length - MSG_MAX_LINES) + ' أوردر كمان (الإجماليات فوق شاملة كل الأوردرات)' : '');
+}
+
+function getWhatsAppHref(phone, text) {
+  const waNum = formatWA(phone);
+  const encoded = encodeURIComponent(text);
+  return waNum ? ('https://wa.me/' + waNum + '?text=' + encoded) : ('https://wa.me/?text=' + encoded);
+}
+
+function openRestWhatsApp(restId) {
+  const r = state.restaurants.find(function(x) { return x.id === restId; });
+  if (!r) return;
+  if (!r.phone) {
+    openEditRest(restId);
+    showToast('اكتب رقم واتساب الفرع الأول عشان يحولك عليه مباشرة', false);
+    return;
+  }
+  const url = getWhatsAppHref(r.phone, buildRestMessage(restId));
+  const w = window.open(url, '_blank');
+  if (!w) window.location.href = url;
+}
+
+function openRiderWhatsApp(riderId) {
+  const d = state.riders.find(function(x) { return x.id === riderId; });
+  if (!d) return;
+  if (!d.phone) {
+    openEditRider(riderId);
+    showToast('اكتب رقم واتساب الطيار الأول عشان يحولك عليه مباشرة', false);
+    return;
+  }
+  const url = getWhatsAppHref(d.phone, buildRiderMessage(riderId));
+  const w = window.open(url, '_blank');
+  if (!w) window.location.href = url;
+}
+
+let _cache = null;
+function invalidateCache() { _cache = null; }
+function getCache() {
+  if (_cache) return _cache;
+  const byRest = new Map();
+  const byRider = new Map();
+  const g = { restActive: 0, restCashN: 0, restVisaN: 0, restCash: 0, restFees: 0, riderCash: 0, riderShare: 0, profit: 0 };
+  const orders = state.orders;
+  for (let k = orders.length - 1; k >= 0; k--) {   // newest first
+    const o = orders[k];
+    if (!o.restSettled) {
+      let a = byRest.get(o.restId); if (!a) { a = []; byRest.set(o.restId, a); }
+      a.push(o);
+      g.restActive++;
+      if (o.type === 'cash') { g.restCashN++; g.restCash += o.cash; } else g.restVisaN++;
+      g.restFees += o.fee;
+      g.profit += (o.fee - o.riderFee);
+    }
+    if (!o.riderSettled) {
+      let b = byRider.get(o.riderId); if (!b) { b = []; byRider.set(o.riderId, b); }
+      b.push(o);
+      if (o.type === 'cash') g.riderCash += o.cash;
+      g.riderShare += o.riderFee;
+    }
+  }
+  _cache = { byRest: byRest, byRider: byRider, g: g, restStats: new Map(), riderStats: new Map() };
+  return _cache;
+}
+
+const EMPTY_LIST = [];
+
+function calcRestStats(restId) {
+  const c = getCache();
+  let st = c.restStats.get(restId);
+  if (st) return st;
+  const active = c.byRest.get(restId) || EMPTY_LIST;
+  let cashCount = 0, totalCash = 0, totalFees = 0;
+  for (let k = 0; k < active.length; k++) {
+    const o = active[k];
+    if (o.type === 'cash') { cashCount++; totalCash += o.cash; }
+    totalFees += o.fee;
+  }
+  totalCash = roundMoney(totalCash);
+  totalFees = roundMoney(totalFees);
+  st = { active: active, count: active.length, cashCount: cashCount, visaCount: active.length - cashCount, totalCash: totalCash, totalFees: totalFees, net: roundMoney(totalCash - totalFees), isSettled: active.length === 0 };
+  c.restStats.set(restId, st);
+  return st;
+}
+
+function calcRiderStats(riderId) {
+  const c = getCache();
+  let st = c.riderStats.get(riderId);
+  if (st) return st;
+  const active = c.byRider.get(riderId) || EMPTY_LIST;
+  let cashCount = 0, totalCash = 0, totalFullFees = 0, riderShare = 0;
+  for (let k = 0; k < active.length; k++) {
+    const o = active[k];
+    if (o.type === 'cash') { cashCount++; totalCash += o.cash; }
+    totalFullFees += o.fee;
+    riderShare += o.riderFee;
+  }
+  totalCash = roundMoney(totalCash);
+  totalFullFees = roundMoney(totalFullFees);
+  riderShare = roundMoney(riderShare);
+  st = { active: active, count: active.length, cashCount: cashCount, visaCount: active.length - cashCount, totalCash: totalCash, totalFullFees: totalFullFees, riderShare: riderShare, netToPayManager: roundMoney(totalCash - riderShare), isSettled: active.length === 0 };
+  c.riderStats.set(riderId, st);
+  return st;
+}
+
+function zeroOutRestaurant(restId) {
+  const r = state.restaurants.find(function(x) { return x.id === restId; });
+  const st = calcRestStats(restId);
+  if (st.count === 0) {
+    showToast('حساب المطعم ده متصفر جاهز بالفعل ✅', false);
+    return;
+  }
+  takeSnapshot('تم تصفير حساب ' + (r ? r.name : 'المطعم') + ' وإخراجه من الحسبة النشطة ✅');
+  state.archive.unshift({
+    id: newId('ar_'),
+    kind: 'مطعم',
+    title: r ? r.name : 'مطعم',
+    entityId: restId,
+    count: st.count,
+    cash: st.totalCash,
+    fees: st.totalFees,
+    net: st.net,
+    orderIds: st.active.map(function(o) { return o.id; }),
+    time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+  });
+  st.active.forEach(function(o) { o.restSettled = true; });
+  saveData();
+}
+
+function zeroOutRider(riderId) {
+  const d = state.riders.find(function(x) { return x.id === riderId; });
+  const st = calcRiderStats(riderId);
+  if (st.count === 0) {
+    showToast('حساب الطيار ده متصفر جاهز بالفعل ✅', false);
+    return;
+  }
+  takeSnapshot('تم تصفير حساب الطيار ' + (d ? d.name : '') + ' وإخراجه من الحسبة ✅');
+  state.archive.unshift({
+    id: newId('ar_'),
+    kind: 'طيار',
+    title: d ? d.name : 'طيار',
+    entityId: riderId,
+    count: st.count,
+    cash: st.totalCash,
+    fees: st.riderShare,
+    net: st.netToPayManager,
+    orderIds: st.active.map(function(o) { return o.id; }),
+    time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+  });
+  st.active.forEach(function(o) { o.riderSettled = true; });
+  saveData();
+}
+
+function restoreArchiveItem(archId) {
+  const idx = state.archive.findIndex(function(a) { return a.id === archId; });
+  if (idx === -1) return;
+  const item = state.archive[idx];
+  const idSet = new Set(item.orderIds);
+  state.orders.forEach(function(o) {
+    if (idSet.has(o.id)) {
+      if (item.kind === 'مطعم') o.restSettled = false;
+      if (item.kind === 'طيار') o.riderSettled = false;
+    }
+  });
+  state.archive.splice(idx, 1);
+  saveData();
+  showToast('تم استرجاع حساب ' + item.title + ' للحسبة النشطة ✅', false);
+}
+
+function renderStats() {
+  const g = getCache().g;
+  const restCash = roundMoney(g.restCash);
+  const restFees = roundMoney(g.restFees);
+  const netForRestaurants = roundMoney(restCash - restFees);
+  const riderCash = roundMoney(g.riderCash);
+  const riderShareTotal = roundMoney(g.riderShare);
+  const netFromRiders = roundMoney(riderCash - riderShareTotal);
+  const managerProfit = roundMoney(g.profit);
+
+  document.getElementById('statsGrid').innerHTML =
+    '<div class="stat-card">' +
+      '<div class="stat-label">أوردرات نشطة حالياً</div>' +
+      '<div class="stat-val" style="color:#fff;">' + g.restActive + ' <span style="font-size:12px;color:var(--muted);">أوردر</span></div>' +
+      '<div class="stat-sub" style="color:var(--amber);">' + g.restCashN + ' كاش | ' + g.restVisaN + ' فيزا</div>' +
+    '</div>' +
+    '<div class="stat-card">' +
+      '<div class="stat-label">صافي المطلوب من الطيارين</div>' +
+      '<div class="stat-val" style="color:var(--blue);">' + netFromRiders + ' <span style="font-size:12px;">ج.م</span></div>' +
+      '<div class="stat-sub" style="color:var(--muted);">كاش ' + riderCash + ' - خدماتهم ' + riderShareTotal + '</div>' +
+    '</div>' +
+    '<div class="stat-card">' +
+      '<div class="stat-label">صافي مستحق للمطاعم</div>' +
+      '<div class="stat-val" style="color:var(--amber);">' + netForRestaurants + ' <span style="font-size:12px;">ج.م</span></div>' +
+      '<div class="stat-sub" style="color:var(--muted);">كاش ' + restCash + ' - خدمات ' + restFees + '</div>' +
+    '</div>' +
+    '<div class="stat-card">' +
+      '<div class="stat-label">صافي ربحك كمدير</div>' +
+      '<div class="stat-val" style="color:var(--emerald);">' + managerProfit + ' <span style="font-size:12px;">ج.م</span></div>' +
+      '<div class="stat-sub" style="color:var(--emerald);">خدمات المطاعم - خدمات الطيارين</div>' +
+    '</div>';
+}
+
+function renderFilterToolbar(entityType) {
+  const isRest = entityType === 'restaurants';
+  return '<div class="toolbar">' +
+    '<div class="filter-group">' +
+      '<button type="button" class="filter-btn ' + (state.filter === 'all' ? 'active' : '') + '" data-action="set-filter" data-filter="all">الكل</button>' +
+      '<button type="button" class="filter-btn ' + (state.filter === 'unsettled' ? 'active' : '') + '" data-action="set-filter" data-filter="unsettled">🔥 لسه متحاسبوش</button>' +
+      '<button type="button" class="filter-btn ' + (state.filter === 'settled' ? 'active' : '') + '" data-action="set-filter" data-filter="settled">✅ متصفرين</button>' +
+      '<button type="button" class="filter-btn ' + (state.sort === 'amount' ? 'active' : '') + '" data-action="toggle-sort">💰 الأكتر فلوس الأول</button>' +
+    '</div>' +
+    '<button type="button" class="btn ' + (isRest ? 'btn-amber' : 'btn-blue') + ' btn-sm" data-action="' + (isRest ? 'open-add-rest' : 'open-add-rider') + '">' +
+      (isRest ? '+ إضافة مطعم جديد' : '+ إضافة طيار جديد') +
+    '</button>' +
+  '</div>' +
+  '<input type="search" class="search-input" id="entitySearchInput" value="' + escHtml(state.searchQuery) + '" placeholder="' + (isRest ? '🔍 ابحث باسم المطعم...' : '🔍 ابحث باسم الطيار أو المنطقة...') + '">';
+}
+
+/* =========================================================
+   RESTAURANTS: ICON GRID VIEW & DEDICATED RESTAURANT PAGE
+========================================================= */
+function renderRestaurantsView() {
+  const area = document.getElementById('contentArea');
+
+  // If a specific restaurant icon was clicked, open its dedicated page!
+  if (state.selectedRestId) {
+    const r = state.restaurants.find(function(x) { return x.id === state.selectedRestId; });
+    if (!r) {
+      state.selectedRestId = null;
+      renderRestaurantsView();
+      return;
+    }
+    const st = calcRestStats(r.id);
+    const netLabel = st.net >= 0 ? 'الصافي للمطعم (هتدفعه للفرع)' : 'الصافي عليك للمطعم (لصالحنا)';
+
+    const riderById = new Map(state.riders.map(function(d) { return [d.id, d]; }));
+    const shownN = Math.min(st.active.length, state.limit);
+    const receiptsHtml = st.active.slice(0, shownN).map(function(o, idx) {
+      const rd = riderById.get(o.riderId);
+      return '<div class="receipt-row">' +
+        '<div class="receipt-info">' +
+          '<span style="font-weight:900;color:var(--muted);">#' + (idx + 1) + '</span>' +
+          '<span class="pay-tag ' + (o.type === 'cash' ? 'pay-cash' : 'pay-visa') + '">' + (o.type === 'cash' ? '💵 كاش: ' + o.cash + ' ج' : '💳 فيزا (0 كاش)') + '</span>' +
+          '<span style="font-weight:800;color:#fde68a;">خدمة: ' + o.fee + ' ج</span>' +
+          '<span style="font-weight:800;color:#93c5fd;">(طيار: ' + o.riderFee + ' ج)</span>' +
+          '<span class="badge badge-zone">📍 ' + escHtml(o.zone) + '</span>' +
+          '<span style="color:#93c5fd;font-weight:800;">🛵 الطيار: ' + escHtml(rd ? rd.name : 'بدون طيار') + '</span>' +
+          '<span style="font-size:11px;color:var(--muted);">⏰ ' + escHtml(o.time || '') + '</span>' +
+        '</div>' +
+        '<div style="display:flex;gap:6px;">' +
+          '<button type="button" class="btn btn-dark btn-sm" data-action="edit-receipt" data-rest="' + r.id + '" data-id="' + o.id + '">✏️ تعديل</button>' +
+          '<button type="button" class="btn btn-rose btn-sm" data-action="delete-receipt" data-id="' + o.id + '">🗑️ حذف</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    area.innerHTML =
+      '<div class="detail-topbar">' +
+        '<button type="button" class="btn btn-dark" data-action="back-to-rest-list">➡️ رجوع لقائمة المطاعم</button>' +
+        '<button type="button" class="btn btn-amber" data-action="open-receipt" data-rest="' + r.id + '">+ نيو ريسيت لـ ' + escHtml(r.name) + '</button>' +
+      '</div>' +
+
+      '<div class="entity-card">' +
+        '<div class="card-head">' +
+          '<div class="entity-title">' +
+            '<span>🍔 ' + escHtml(r.name) + '</span>' +
+            '<span class="badge ' + (st.isSettled ? 'badge-done' : 'badge-active') + '">' + (st.isSettled ? 'تم التصفير ✅ 0 ج.م' : 'نشط 🔥 ' + st.count + ' أوردر') + '</span>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button type="button" class="btn btn-dark btn-sm" data-action="edit-rest" data-id="' + r.id + '">✏️ تعديل المطعم</button>' +
+            '<button type="button" class="btn btn-rose btn-sm" data-action="delete-rest" data-id="' + r.id + '">🗑️ حذف</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="wa-bar">' +
+          '<div>' +
+            '<span style="font-size:11px;color:var(--muted);font-weight:700;">واتساب الفرع: </span>' +
+            '<span class="wa-num">' + escHtml(r.phone || 'غير مسجل') + '</span>' +
+            '<button type="button" class="btn btn-dark btn-sm" style="margin-right:6px;padding:3px 8px;" data-action="edit-rest" data-id="' + r.id + '">تعديل الرقم ✏️</button>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-wa btn-sm" data-action="wa-rest" data-id="' + r.id + '">💬 ابعت الحساب لواتساب الفرع</button>' +
+            '<button type="button" class="btn btn-dark btn-sm" data-action="copy-rest" data-id="' + r.id + '">📋 نسخ الكشف</button>' +
+            '<button type="button" class="btn btn-rose btn-sm" data-action="zero-rest" data-id="' + r.id + '">🔄 تصفير حساب المطعم</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="fin-grid">' +
+          '<div class="fin-box">' +
+            '<div class="fin-lbl">إجمالي الأوردرات</div>' +
+            '<div class="fin-num">' + st.count + '</div>' +
+            '<div class="fin-note">' + st.cashCount + ' كاش | ' + st.visaCount + ' فيزا</div>' +
+          '</div>' +
+          '<div class="fin-box">' +
+            '<div class="fin-lbl">إجمالي الكاش</div>' +
+            '<div class="fin-num" style="color:var(--emerald);">' + st.totalCash + ' ج</div>' +
+            '<div class="fin-note">فلوس الـ ' + st.cashCount + ' أوردر كاش</div>' +
+          '</div>' +
+          '<div class="fin-box">' +
+            '<div class="fin-lbl">إجمالي الخدمات (كاش+فيزا)</div>' +
+            '<div class="fin-num" style="color:var(--amber);">- ' + st.totalFees + ' ج</div>' +
+            '<div class="fin-note">خدمات الـ ' + st.count + ' أوردر كاملين</div>' +
+          '</div>' +
+          '<div class="fin-box ' + (st.net >= 0 ? 'highlight' : 'warn') + '">' +
+            '<div class="fin-lbl">' + netLabel + '</div>' +
+            '<div class="fin-num" style="color:' + (st.net >= 0 ? '#34d399' : '#fbbf24') + ';">' + Math.abs(st.net) + ' ج.م</div>' +
+            '<div class="fin-note">' + st.totalCash + ' كاش - ' + st.totalFees + ' خدمات</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="receipts-wrap">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
+            '<span style="font-size:13px;font-weight:900;color:#fff;">📋 ريسيتات وأوردرات ' + escHtml(r.name) + ' (' + st.count + ')</span>' +
+            '<button type="button" class="btn btn-amber btn-sm" data-action="open-receipt" data-rest="' + r.id + '">+ إضافة ريسيت</button>' +
+          '</div>' +
+          (receiptsHtml || '<div style="text-align:center;color:var(--muted);font-size:13px;padding:18px;">لا توجد أوردرات نشطة لهذا المطعم حالياً (الحساب 0)</div>') +
+          moreBtn(st.active.length, shownN) +
+        '</div>' +
+      '</div>';
+    return;
+  }
+
+  // Otherwise, render the Clean Icon Grid of all Restaurants!
+  const q = (state.searchQuery || '').trim().toLowerCase();
+  let list = state.restaurants.map(function(r) { return { r: r, st: calcRestStats(r.id) }; });
+
+  if (state.filter === 'unsettled') list = list.filter(function(x) { return !x.st.isSettled; });
+  if (state.filter === 'settled') list = list.filter(function(x) { return x.st.isSettled; });
+  if (q) list = list.filter(function(x) { return x.r.name.toLowerCase().indexOf(q) !== -1; });
+  if (state.sort === 'amount') list.sort(function(a, b) { return Math.abs(b.st.net) - Math.abs(a.st.net); });
+
+  let gridHtml = '';
+  if (list.length === 0) {
+    gridHtml = '<div class="entity-card" style="padding:28px;text-align:center;">' +
+      '<div style="font-size:36px;margin-bottom:8px;">🍔</div>' +
+      '<div style="font-weight:900;font-size:16px;">لا توجد مطاعم مطابقة حالياً</div>' +
+      '<div style="margin-top:14px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">' +
+        '<button type="button" class="btn btn-amber btn-sm" data-action="set-filter" data-filter="all">عرض كل المطاعم</button>' +
+        '<button type="button" class="btn btn-dark btn-sm" data-action="open-add-rest">+ إضافة مطعم جديد</button>' +
+      '</div>' +
+    '</div>';
+  } else {
+    const tilesN = Math.min(list.length, state.limit);
+    gridHtml = '<div class="tiles-grid">' + list.slice(0, tilesN).map(function(item) {
+      const r = item.r;
+      const st = item.st;
+      return '<div class="entity-tile ' + (st.isSettled ? 'settled' : '') + '" data-action="open-rest-detail" data-id="' + r.id + '">' +
+        '<div class="tile-avatar rest">🍔</div>' +
+        '<div class="tile-name">' + escHtml(r.name) + '</div>' +
+        '<span class="badge ' + (st.isSettled ? 'badge-done' : 'badge-active') + '">' +
+          (st.isSettled ? 'متصفر ✅' : st.count + ' أوردر (' + st.cashCount + ' كاش / ' + st.visaCount + ' فيزا)') +
+        '</span>' +
+        '<div class="tile-money" style="color:' + (st.isSettled ? '#34d399' : '#fbbf24') + ';">' +
+          (st.isSettled ? '0 ج.م' : 'الصافي: ' + st.net + ' ج.م') +
+        '</div>' +
+        '<div class="tile-sub">اضغط لفتح صفحة المطعم ⬅️</div>' +
+      '</div>';
+    }).join('') + '</div>' + moreBtn(list.length, tilesN);
+  }
+
+  area.innerHTML = renderFilterToolbar('restaurants') + gridHtml;
+}
+
+/* =========================================================
+   RIDERS: ICON GRID VIEW & DEDICATED RIDER PAGE
+========================================================= */
+function renderRidersView() {
+  const area = document.getElementById('contentArea');
+
+  // If a specific rider icon was clicked, open their dedicated page!
+  if (state.selectedRiderId) {
+    const d = state.riders.find(function(x) { return x.id === state.selectedRiderId; });
+    if (!d) {
+      state.selectedRiderId = null;
+      renderRidersView();
+      return;
+    }
+    const st = calcRiderStats(d.id);
+    const netLabel = st.netToPayManager >= 0 ? 'الصافي المطلوب من الطيار (يدفعهولك)' : 'الصافي للطيار (تدفعهوله)';
+
+    const restById = new Map(state.restaurants.map(function(x) { return [x.id, x]; }));
+    const shownN = Math.min(st.active.length, state.limit);
+    const ordersHtml = st.active.slice(0, shownN).map(function(o, idx) {
+      const r = restById.get(o.restId);
+      const riderOrderFee = roundMoney(o.riderFee);
+      return '<div class="receipt-row">' +
+        '<div class="receipt-info">' +
+          '<span style="font-weight:900;color:var(--muted);">#' + (idx + 1) + '</span>' +
+          '<span style="font-weight:900;color:#fff;">🍔 ' + escHtml(r ? r.name : 'مطعم محذوف') + '</span>' +
+          '<span class="pay-tag ' + (o.type === 'cash' ? 'pay-cash' : 'pay-visa') + '">' + (o.type === 'cash' ? '💵 كاش: ' + o.cash + ' ج' : '💳 فيزا (0 كاش)') + '</span>' +
+          '<span style="font-weight:800;color:#93c5fd;">خدمة الطيار: ' + riderOrderFee + ' ج (من ' + o.fee + ')</span>' +
+          '<span class="badge badge-zone">📍 ' + escHtml(o.zone) + '</span>' +
+        '</div>' +
+        '<div style="display:flex;gap:6px;">' +
+          '<button type="button" class="btn btn-dark btn-sm" data-action="edit-receipt" data-rest="' + o.restId + '" data-id="' + o.id + '">✏️ تعديل</button>' +
+          '<button type="button" class="btn btn-rose btn-sm" data-action="delete-receipt" data-id="' + o.id + '">🗑️ حذف</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    // Count distinct restaurants this rider delivered for
+    const distinctSet = new Set();
+    st.active.forEach(function(o) { distinctSet.add(o.restId); });
+    const distinctRestIds = Array.from(distinctSet);
+
+    area.innerHTML =
+      '<div class="detail-topbar">' +
+        '<button type="button" class="btn btn-dark" data-action="back-to-rider-list">➡️ رجوع لقائمة الطيارين</button>' +
+      '</div>' +
+
+      '<div class="entity-card">' +
+        '<div class="card-head">' +
+          '<div class="entity-title">' +
+            '<span>🛵 ' + escHtml(d.name) + '</span>' +
+            '<span class="badge ' + (st.isSettled ? 'badge-done' : 'badge-active') + '">' + (st.isSettled ? 'تم التصفير ✅ 0 ج.م' : 'نشط 🔥 ' + st.count + ' ريسيت لـ ' + distinctRestIds.length + ' مطعم') + '</span>' +
+            '<span class="badge badge-zone">📍 ' + escHtml(d.zones || 'كل المناطق') + '</span>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<a class="btn btn-dark btn-sm" href="tel:' + escHtml(d.phone) + '">📞 اتصال</a>' +
+            '<button type="button" class="btn btn-dark btn-sm" data-action="edit-rider" data-id="' + d.id + '">✏️ تعديل</button>' +
+            '<button type="button" class="btn btn-rose btn-sm" data-action="delete-rider" data-id="' + d.id + '">🗑️ حذف</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="wa-bar">' +
+          '<div>' +
+            '<span style="font-size:11px;color:var(--muted);font-weight:700;">واتساب الطيار: </span>' +
+            '<span class="wa-num">' + escHtml(d.phone || 'غير مسجل') + '</span>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-wa btn-sm" data-action="wa-rider" data-id="' + d.id + '">💬 ابعت الحساب لواتساب الطيار</button>' +
+            '<button type="button" class="btn btn-dark btn-sm" data-action="copy-rider" data-id="' + d.id + '">📋 نسخ الكشف</button>' +
+            '<button type="button" class="btn btn-rose btn-sm" data-action="zero-rider" data-id="' + d.id + '">🔄 تصفير حساب الطيار</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="fin-grid">' +
+          '<div class="fin-box">' +
+            '<div class="fin-lbl">عدد الريسيتات</div>' +
+            '<div class="fin-num">' + st.count + '</div>' +
+            '<div class="fin-note">' + st.cashCount + ' كاش | ' + st.visaCount + ' فيزا (' + distinctRestIds.length + ' مطعم)</div>' +
+          '</div>' +
+          '<div class="fin-box">' +
+            '<div class="fin-lbl">كاش محصل في إيده</div>' +
+            '<div class="fin-num" style="color:var(--emerald);">' + st.totalCash + ' ج</div>' +
+            '<div class="fin-note">إجمالي الكاش المستلم</div>' +
+          '</div>' +
+          '<div class="fin-box">' +
+            '<div class="fin-lbl">خدمات الطيار (اللي حددتها له)</div>' +
+            '<div class="fin-num" style="color:var(--blue);">- ' + st.riderShare + ' ج</div>' +
+            '<div class="fin-note">من إجمالي خدمات (' + st.totalFullFees + ' ج)</div>' +
+          '</div>' +
+          '<div class="fin-box ' + (st.netToPayManager >= 0 ? 'highlight' : 'warn') + '">' +
+            '<div class="fin-lbl">' + netLabel + '</div>' +
+            '<div class="fin-num" style="color:' + (st.netToPayManager >= 0 ? '#34d399' : '#fbbf24') + ';">' + Math.abs(st.netToPayManager) + ' ج.م</div>' +
+            '<div class="fin-note">' + st.totalCash + ' كاش - ' + st.riderShare + ' خدمته</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="receipts-wrap">' +
+          '<div style="font-size:13px;font-weight:900;color:#fff;margin-bottom:6px;">📋 تفاصيل ريسيتات الطيار ' + escHtml(d.name) + ' (' + st.count + ')</div>' +
+          (ordersHtml || '<div style="text-align:center;color:var(--muted);font-size:13px;padding:18px;">لا توجد أوردرات نشطة لهذا الطيار حالياً (الحساب 0)</div>') +
+          moreBtn(st.active.length, shownN) +
+        '</div>' +
+      '</div>';
+    return;
+  }
+
+  // Otherwise, render the Clean Icon Grid of all Riders!
+  const q = (state.searchQuery || '').trim().toLowerCase();
+  let list = state.riders.map(function(d) { return { d: d, st: calcRiderStats(d.id) }; });
+
+  if (state.filter === 'unsettled') list = list.filter(function(x) { return !x.st.isSettled; });
+  if (state.filter === 'settled') list = list.filter(function(x) { return x.st.isSettled; });
+  if (state.sort === 'amount') list.sort(function(a, b) { return Math.abs(b.st.netToPayManager) - Math.abs(a.st.netToPayManager); });
+  if (q) list = list.filter(function(x) {
+    return x.d.name.toLowerCase().indexOf(q) !== -1 || (x.d.zones || '').toLowerCase().indexOf(q) !== -1;
+  });
+
+  let gridHtml = '';
+  if (list.length === 0) {
+    gridHtml = '<div class="entity-card" style="padding:28px;text-align:center;">' +
+      '<div style="font-size:36px;margin-bottom:8px;">🛵</div>' +
+      '<div style="font-weight:900;font-size:16px;">لا يوجد طيارين مطابقين حالياً</div>' +
+      '<div style="margin-top:14px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">' +
+        '<button type="button" class="btn btn-blue btn-sm" data-action="set-filter" data-filter="all">عرض كل الطيارين</button>' +
+        '<button type="button" class="btn btn-dark btn-sm" data-action="open-add-rider">+ إضافة طيار جديد</button>' +
+      '</div>' +
+    '</div>';
+  } else {
+    const tilesN = Math.min(list.length, state.limit);
+    gridHtml = '<div class="tiles-grid">' + list.slice(0, tilesN).map(function(item) {
+      const d = item.d;
+      const st = item.st;
+      return '<div class="entity-tile rider-tile ' + (st.isSettled ? 'settled' : '') + '" data-action="open-rider-detail" data-id="' + d.id + '">' +
+        '<div class="tile-avatar rider">🛵</div>' +
+        '<div class="tile-name">' + escHtml(d.name) + '</div>' +
+        '<div class="tile-sub">📍 ' + escHtml(d.zones || 'كل المناطق') + '</div>' +
+        '<span class="badge ' + (st.isSettled ? 'badge-done' : 'badge-active') + '">' +
+          (st.isSettled ? 'متصفر ✅' : st.count + ' ريسيت') +
+        '</span>' +
+        '<div class="tile-money" style="color:' + (st.isSettled ? '#34d399' : '#93c5fd') + ';">' +
+          (st.isSettled ? '0 ج.م' : 'المطلوب منه: ' + st.netToPayManager + ' ج.م') +
+        '</div>' +
+        '<div class="tile-sub">اضغط لفتح صفحة الطيار ⬅️</div>' +
+      '</div>';
+    }).join('') + '</div>' + moreBtn(list.length, tilesN);
+  }
+
+  area.innerHTML = renderFilterToolbar('riders') + gridHtml;
+}
+
+function renderArchive() {
+  const area = document.getElementById('contentArea');
+  if (state.archive.length === 0) {
+    area.innerHTML = '<div class="entity-card" style="padding:28px;text-align:center;color:var(--muted);">لا توجد حسابات متصفرة في السجل حتى الآن.</div>';
+    return;
+  }
+  const archN = Math.min(state.archive.length, state.limit);
+  area.innerHTML = '<div class="cards-list">' + state.archive.slice(0, archN).map(function(a) {
+    return '<div class="entity-card" style="padding:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">' +
+      '<div>' +
+        '<div style="font-weight:900;font-size:15px;">✅ [' + escHtml(a.kind) + '] ' + escHtml(a.title) + ' <span style="font-size:11px;color:var(--muted);">(' + escHtml(a.time) + ')</span></div>' +
+        '<div style="font-size:12px;color:var(--muted);margin-top:3px;">' +
+          'عدد الأوردرات: ' + a.count + ' | الكاش: ' + a.cash + ' ج | الخدمات: ' + a.fees + ' ج | الصافي: <b style="color:var(--emerald);">' + a.net + ' ج.م</b>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="btn btn-amber btn-sm" data-action="restore-archive" data-id="' + a.id + '">↩️ استرجاع للحسبة النشطة</button>' +
+    '</div>';
+  }).join('') + '</div>' + moreBtn(state.archive.length, archN);
+}
+
+function moreBtn(total, shown) {
+  if (total <= shown) return '';
+  return '<div style="text-align:center;margin:12px 0;"><button type="button" class="btn btn-dark" data-action="show-more">عرض المزيد (' + shown + ' من ' + total + ') ⬇️</button></div>';
+}
+
+function renderAll() {
+  renderStats();
+  document.getElementById('tabRestBtn').className = 'nav-tab' + (state.tab === 'restaurants' ? ' active-rest' : '');
+  document.getElementById('tabRiderBtn').className = 'nav-tab' + (state.tab === 'riders' ? ' active-rider' : '');
+  document.getElementById('tabArchBtn').className = 'nav-tab' + (state.tab === 'archive' ? ' active-arch' : '');
+
+  if (state.tab === 'restaurants') renderRestaurantsView();
+  else if (state.tab === 'riders') renderRidersView();
+  else renderArchive();
+}
+
+/* =========================================================
+   MODALS & FORM HELPERS
+========================================================= */
+function setPayType(type) {
+  state.payType = type;
+  document.getElementById('btnPayCash').className = 'pay-opt' + (type === 'cash' ? ' active-cash' : '');
+  document.getElementById('btnPayVisa').className = 'pay-opt' + (type === 'visa' ? ' active-visa' : '');
+  document.getElementById('cashAmountWrap').style.display = type === 'cash' ? 'block' : 'none';
+}
+
+function renderRiderOptions(selectedRiderId) {
+  const zoneText = (document.getElementById('rcZone').value || '').trim();
+  const sel = document.getElementById('rcRiderId');
+  const currentVal = selectedRiderId || sel.value;
+
+  const sorted = state.riders.slice().sort(function(a, b) {
+    const aMatch = zoneText && (a.zones || '').indexOf(zoneText) !== -1 ? 1 : 0;
+    const bMatch = zoneText && (b.zones || '').indexOf(zoneText) !== -1 ? 1 : 0;
+    return bMatch - aMatch;
+  });
+
+  sel.innerHTML = sorted.map(function(d) {
+    const isMatch = zoneText && (d.zones || '').indexOf(zoneText) !== -1;
+    return '<option value="' + escHtml(d.id) + '">' + (isMatch ? '⭐ ' : '') + escHtml(d.name) + ' (' + escHtml(d.zones || 'كل المناطق') + ')</option>';
+  }).join('');
+
+  if (currentVal && state.riders.some(function(d) { return d.id === currentVal; })) {
+    sel.value = currentVal;
+  }
+}
+
+function openReceiptModal(restId, orderId) {
+  const restSel = document.getElementById('rcRestId');
+  restSel.innerHTML = state.restaurants.map(function(r) {
+    return '<option value="' + escHtml(r.id) + '">' + escHtml(r.name) + '</option>';
+  }).join('');
+
+  document.getElementById('zoneChips').innerHTML = COMMON_ZONES.map(function(z) {
+    return '<button type="button" class="chip" data-action="set-zone" data-zone="' + escHtml(z) + '">' + escHtml(z) + '</button>';
+  }).join('');
+
+
+  if (orderId) {
+    const o = state.orders.find(function(x) { return x.id === orderId; });
+    if (!o) return;
+    document.getElementById('rcModalTitle').textContent = '✏️ تعديل بيانات الريسيت';
+    document.getElementById('rcId').value = o.id;
+    restSel.value = o.restId;
+    setPayType(o.type);
+    document.getElementById('rcCashAmount').value = o.type === 'cash' ? o.cash : '';
+    document.getElementById('rcZone').value = o.zone || '';
+    document.getElementById('rcFee').value = o.fee;
+    document.getElementById('rcRiderFee').value = o.riderFee;
+    renderRiderOptions(o.riderId);
+  } else {
+    document.getElementById('rcModalTitle').textContent = '🧾 تسجيل نيو ريسيت';
+    document.getElementById('rcId').value = '';
+    const defaultRest = restId || state.selectedRestId;
+    if (defaultRest) restSel.value = defaultRest;
+    setPayType('cash');
+    document.getElementById('rcCashAmount').value = '';
+    document.getElementById('rcZone').value = '';
+    document.getElementById('rcFee').value = '40';
+    document.getElementById('rcRiderFee').value = '';
+    renderRiderOptions();
+  }
+  updateProfitPreview();
+
+  document.getElementById('receiptModal').classList.add('open');
+}
+
+function readMoneyInput(elId) {
+  const raw = document.getElementById(elId).value.trim();
+  if (raw === '') return { empty: true, value: 0 };
+  const n = Number(raw.replace(',', '.'));
+  if (!isFinite(n)) return { invalid: true, value: 0 };
+  return { value: roundMoney(n), negative: n < 0 };
+}
+
+function updateProfitPreview() {
+  const box = document.getElementById('rcProfitPreview');
+  if (!box) return;
+  const f = readMoneyInput('rcFee');
+  const r = readMoneyInput('rcRiderFee');
+  if (f.empty || r.empty || f.invalid || r.invalid) { box.textContent = ''; return; }
+  const profit = roundMoney(f.value - r.value);
+  box.innerHTML = 'ربحك من الأوردر ده: <b style="color:' + (profit >= 0 ? '#34d399' : '#fb7185') + ';">' + profit + ' ج.م</b> (خدمة المطعم ' + f.value + ' - خدمة الطيار ' + r.value + ')';
+}
+
+function saveReceipt() {
+  const id = document.getElementById('rcId').value;
+  const restId = document.getElementById('rcRestId').value;
+  const riderId = document.getElementById('rcRiderId').value;
+  const zone = document.getElementById('rcZone').value.trim() || 'أكتوبر';
+
+  if (!restId || !riderId) { showToast('اختار المطعم والطيار الأول', false); return; }
+  if (!state.restaurants.some(function(r) { return r.id === restId; }) || !state.riders.some(function(d) { return d.id === riderId; })) {
+    showToast('المطعم أو الطيار مش موجود', false);
+    return;
+  }
+  const feeIn = readMoneyInput('rcFee');
+  const rfIn = readMoneyInput('rcRiderFee');
+  if (feeIn.empty || feeIn.invalid || feeIn.negative) { showToast('اكتب قيمة الخدمة كاملة صح (رقم من غير سالب)', false); return; }
+  if (rfIn.empty || rfIn.invalid || rfIn.negative) { showToast('اكتب خدمة الطيار بالجنيه (مثلاً 30)', false); return; }
+  if (rfIn.value > feeIn.value) { showToast('خدمة الطيار (' + rfIn.value + ') أكبر من الخدمة كاملة (' + feeIn.value + ') — راجع الأرقام', false); return; }
+  let cash = 0;
+  if (state.payType === 'cash') {
+    const cashIn = readMoneyInput('rcCashAmount');
+    if (cashIn.empty || cashIn.invalid || cashIn.negative) { showToast('اكتب مبلغ الريسيت كاش صح', false); return; }
+    cash = cashIn.value;
+  }
+  const fee = feeIn.value;
+  const riderFee = rfIn.value;
+
+  if (id) {
+    const idx = state.orders.findIndex(function(x) { return x.id === id; });
+    if (idx !== -1) {
+      state.orders[idx] = Object.assign(state.orders[idx], { restId: restId, riderId: riderId, type: state.payType, cash: cash, fee: fee, riderFee: riderFee, zone: zone });
+    }
+    showToast('تم تعديل الريسيت وتحديث الحسابات ✅', false);
+  } else {
+    state.orders.push({
+      id: newId('o_'), restId: restId, riderId: riderId, type: state.payType, cash: cash, fee: fee, riderFee: riderFee, zone: zone,
+      time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+      restSettled: false, riderSettled: false
+    });
+    showToast('تم إضافة الريسيت وتسميعه عند المطعم والطيار ✅', false);
+  }
+
+  closeModal('receiptModal');
+  saveData();
+}
+
+function deleteReceipt(orderId) {
+  takeSnapshot('تم حذف الريسيت وتحديث الحسبة');
+  state.orders = state.orders.filter(function(o) { return o.id !== orderId; });
+  saveData();
+}
+
+function openAddRest() {
+  document.getElementById('restEditId').value = '';
+  document.getElementById('restName').value = '';
+  document.getElementById('restPhone').value = '';
+  document.getElementById('restModal').classList.add('open');
+}
+
+function openEditRest(restId) {
+  const r = state.restaurants.find(function(x) { return x.id === restId; });
+  if (!r) return;
+  document.getElementById('restEditId').value = r.id;
+  document.getElementById('restName').value = r.name;
+  document.getElementById('restPhone').value = r.phone || '';
+  document.getElementById('restModal').classList.add('open');
+}
+
+function saveRestaurant() {
+  const id = document.getElementById('restEditId').value;
+  const name = document.getElementById('restName').value.trim();
+  const phone = document.getElementById('restPhone').value.trim();
+  if (!name) {
+    showToast('اكتب اسم المطعم الأول', false);
+    return;
+  }
+
+  if (id) {
+    const r = state.restaurants.find(function(x) { return x.id === id; });
+    if (r) { r.name = name; r.phone = phone; }
+  } else {
+    const newRestId = newId('r_');
+    state.restaurants.push({ id: newRestId, name: name, phone: phone });
+  }
+  closeModal('restModal');
+  saveData();
+  showToast('تم حفظ بيانات المطعم ورقم واتساب الفرع ✅', false);
+}
+
+function deleteRest(restId) {
+  const pending = state.orders.filter(function(o) { return o.restId === restId; }).length;
+  if (!window.confirm('متأكد إنك عايز تمسح المطعم ده؟' + (pending ? ' (هيتمسح معاه ' + pending + ' ريسيت)' : ''))) return;
+  takeSnapshot('تم حذف المطعم');
+  state.restaurants = state.restaurants.filter(function(r) { return r.id !== restId; });
+  state.orders = state.orders.filter(function(o) { return o.restId !== restId; });
+  if (state.selectedRestId === restId) state.selectedRestId = null;
+  saveData();
+}
+
+function openAddRider() {
+  document.getElementById('riderEditId').value = '';
+  document.getElementById('riderName').value = '';
+  document.getElementById('riderPhone').value = '';
+  document.getElementById('riderZones').value = '';
+  document.getElementById('riderModal').classList.add('open');
+}
+
+function openEditRider(riderId) {
+  const d = state.riders.find(function(x) { return x.id === riderId; });
+  if (!d) return;
+  document.getElementById('riderEditId').value = d.id;
+  document.getElementById('riderName').value = d.name;
+  document.getElementById('riderPhone').value = d.phone || '';
+  document.getElementById('riderZones').value = d.zones || '';
+  document.getElementById('riderModal').classList.add('open');
+}
+
+function saveRider() {
+  const id = document.getElementById('riderEditId').value;
+  const name = document.getElementById('riderName').value.trim();
+  const phone = document.getElementById('riderPhone').value.trim();
+  const zones = document.getElementById('riderZones').value.trim();
+
+  if (!name) {
+    showToast('اكتب اسم الطيار الأول', false);
+    return;
+  }
+
+  if (id) {
+    const d = state.riders.find(function(x) { return x.id === id; });
+    if (d) { d.name = name; d.phone = phone; d.zones = zones; }
+  } else {
+    state.riders.push({ id: newId('d_'), name: name, phone: phone, zones: zones });
+  }
+  closeModal('riderModal');
+  saveData();
+  showToast('تم حفظ بيانات الطيار ✅', false);
+}
+
+function deleteRider(riderId) {
+  const pending = state.orders.filter(function(o) { return o.riderId === riderId && !o.riderSettled; }).length;
+  if (!window.confirm('متأكد إنك عايز تمسح الطيار ده؟' + (pending ? ' (عليه ' + pending + ' ريسيت لسه متحاسبوش وهيتمسحوا من الحسبة)' : ''))) return;
+  takeSnapshot('تم حذف الطيار');
+  state.riders = state.riders.filter(function(d) { return d.id !== riderId; });
+  state.orders = state.orders.filter(function(o) { return o.riderId !== riderId; });
+  if (state.selectedRiderId === riderId) state.selectedRiderId = null;
+  saveData();
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function buildStandaloneHtml() {
+  const backupModal = document.getElementById('backupModal');
+  const toastBar = document.getElementById('toastBar');
+  const wasBackupOpen = backupModal && backupModal.classList.contains('open');
+  if (backupModal) backupModal.classList.remove('open');
+  if (toastBar) toastBar.classList.remove('show');
+
+  let emb = document.getElementById('embeddedAppState');
+  if (!emb) {
+    emb = document.createElement('script');
+    emb.id = 'embeddedAppState';
+    emb.type = 'application/json';
+    document.body.appendChild(emb);
+  }
+  emb.textContent = serializeState().replace(/<\/script/gi, '<\\/script');
+
+  const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+  if (wasBackupOpen && backupModal) backupModal.classList.add('open');
+  return fullHtml;
+}
+
+function downloadAppHtml() {
+  try {
+    const fullHtml = buildStandaloneHtml();
+    const blob = new Blob([fullHtml], { type: 'application/octet-stream' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Orders_Manager_Pro.html';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function() { URL.revokeObjectURL(url); }, 4000);
+    showToast('جاري تنزيل ملف البرنامج في التنزيلات (Downloads) 📥✅', false);
+  } catch (e) {
+    shareAppHtml();
+  }
+}
+
+function shareAppHtml() {
+  try {
+    const fullHtml = buildStandaloneHtml();
+    const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+    const file = new File([blob], 'Orders_Manager_Pro.html', { type: 'text/html' });
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({
+        files: [file],
+        title: 'مدير الأوردرات PRO'
+      }).catch(function() {});
+    } else {
+      downloadAppHtml();
+    }
+  } catch (e) {
+    downloadAppHtml();
+  }
+}
+
+function exportBackup() {
+  try {
+    const blob = new Blob([serializeState()], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Orders_Backup_' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+    showToast('تم تحميل ملف النسخة الاحتياطية 💾', false);
+  } catch (e) {
+    showToast('تعذر التحميل التلقائي', false);
+  }
+}
+
+/* =========================================================
+   CENTRAL EVENT DELEGATION (100% RELIABLE TOUCH & CLICK)
+========================================================= */
+document.addEventListener('click', function(e) {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.getAttribute('data-action');
+  const id = el.getAttribute('data-id');
+
+  switch (action) {
+    case 'switch-tab':
+      state.tab = el.getAttribute('data-tab');
+      state.selectedRestId = null;
+      state.selectedRiderId = null;
+      state.searchQuery = '';
+      state.limit = PAGE_SIZE;
+      renderAll();
+      break;
+    case 'set-filter':
+      state.filter = el.getAttribute('data-filter');
+      renderAll();
+      break;
+    case 'open-rest-detail':
+      state.selectedRestId = id;
+      state.limit = PAGE_SIZE;
+      renderAll();
+      window.scrollTo(0, 0);
+      break;
+    case 'back-to-rest-list':
+      state.selectedRestId = null;
+      state.limit = PAGE_SIZE;
+      renderAll();
+      break;
+    case 'open-rider-detail':
+      state.selectedRiderId = id;
+      state.limit = PAGE_SIZE;
+      renderAll();
+      window.scrollTo(0, 0);
+      break;
+    case 'back-to-rider-list':
+      state.selectedRiderId = null;
+      state.limit = PAGE_SIZE;
+      renderAll();
+      break;
+    case 'open-receipt':
+      openReceiptModal(el.getAttribute('data-rest'), null);
+      break;
+    case 'edit-receipt':
+      openReceiptModal(el.getAttribute('data-rest'), id);
+      break;
+    case 'delete-receipt':
+      deleteReceipt(id);
+      break;
+    case 'save-receipt':
+      saveReceipt();
+      break;
+    case 'set-pay-type':
+      setPayType(el.getAttribute('data-pay'));
+      break;
+    case 'set-zone':
+      document.getElementById('rcZone').value = el.getAttribute('data-zone');
+      renderRiderOptions();
+      break;
+    case 'set-fee':
+      document.getElementById('rcFee').value = el.getAttribute('data-val');
+      updateProfitPreview();
+      break;
+    case 'open-add-rest':
+      openAddRest();
+      break;
+    case 'edit-rest':
+      openEditRest(id);
+      break;
+    case 'save-rest':
+      saveRestaurant();
+      break;
+    case 'delete-rest':
+      deleteRest(id);
+      break;
+    case 'wa-rest':
+      openRestWhatsApp(id);
+      break;
+    case 'copy-rest':
+      copyTextFallback(buildRestMessage(id));
+      break;
+    case 'zero-rest':
+      zeroOutRestaurant(id);
+      break;
+    case 'open-add-rider':
+      openAddRider();
+      break;
+    case 'edit-rider':
+      openEditRider(id);
+      break;
+    case 'save-rider':
+      saveRider();
+      break;
+    case 'delete-rider':
+      deleteRider(id);
+      break;
+    case 'wa-rider':
+      openRiderWhatsApp(id);
+      break;
+    case 'copy-rider':
+      copyTextFallback(buildRiderMessage(id));
+      break;
+    case 'zero-rider':
+      zeroOutRider(id);
+      break;
+    case 'restore-archive':
+      restoreArchiveItem(id);
+      break;
+    case 'set-rider-fee':
+      document.getElementById('rcRiderFee').value = el.getAttribute('data-val');
+      updateProfitPreview();
+      break;
+    case 'toggle-sort':
+      state.sort = state.sort === 'amount' ? 'default' : 'amount';
+      state.limit = PAGE_SIZE;
+      renderAll();
+      break;
+    case 'show-more':
+      state.limit += PAGE_SIZE;
+      renderAll();
+      break;
+    case 'open-backup-modal':
+      document.getElementById('backupModal').classList.add('open');
+      break;
+    case 'download-app-html':
+      downloadAppHtml();
+      break;
+    case 'share-app-html':
+      shareAppHtml();
+      break;
+    case 'export-backup':
+      exportBackup();
+      break;
+    case 'close-modal':
+      closeModal(el.getAttribute('data-modal'));
+      break;
+    case 'undo-last':
+      undoLastAction();
+      break;
+  }
+});
+
+let _searchTimer = null;
+document.addEventListener('input', function(e) {
+  if (e.target.id === 'rcZone') {
+    renderRiderOptions();
+  } else if (e.target.id === 'rcFee' || e.target.id === 'rcRiderFee') {
+    updateProfitPreview();
+  } else if (e.target.id === 'entitySearchInput') {
+    state.searchQuery = e.target.value;
+    clearTimeout(_searchTimer);
+    _searchTimer = setTimeout(function() {
+      state.limit = PAGE_SIZE;
+      const pos = e.target.selectionStart;
+      renderAll();
+      const newInp = document.getElementById('entitySearchInput');
+      if (newInp) {
+        newInp.focus();
+        try { newInp.setSelectionRange(pos, pos); } catch (err) {}
+      }
+    }, 200);
+  }
+});
+
+document.getElementById('importBackupInput').addEventListener('change', function(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (isValidData(parsed)) {
+        if (!confirm('استرجاع النسخة الاحتياطية هيستبدل كل البيانات الحالية على كل الأجهزة. متأكد؟')) return;
+        applyLoaded(parsed);
+        closeModal('backupModal');
+        saveData();
+        showToast('تم استرجاع النسخة الاحتياطية بنجاح ✅', false);
+      } else {
+        showToast('ملف النسخة الاحتياطية غير صالح', false);
+      }
+    } catch (err) {
+      showToast('حدث خطأ أثناء قراءة الملف', false);
+    }
+  };
+  reader.readAsText(file);
+});
+
+/* ================= Cloud sync (Supabase) ================= */
+const SB_URL = 'https://eiskssfqimkeghzfzqvq.supabase.co';
+const SB_KEY = 'sb_publishable_9RiWOSzZ75uibhTVd5l8SQ_VoTF052R';
+const SESSION_KEY = 'KISHO_ORDERS_SESSION';
+const SYNC_KINDS = ['restaurants', 'riders', 'orders', 'archive'];
+const SYNC = { base: {}, cursor: '1970-01-01T00:00:00+00:00', running: false, again: false, timer: null, poll: null, started: false, isAdmin: false, status: 'off', lastOk: 0 };
+let _session = null;
+
+function canon(v) {
+  if (v === null || typeof v !== 'object') return JSON.stringify(v);
+  if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+  return '{' + Object.keys(v).sort().map(function(k) { return JSON.stringify(k) + ':' + canon(v[k]); }).join(',') + '}';
+}
+function hash53(str) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+function recHash(rec) { return hash53(canon(rec)); }
+
+/* ---------- status UI ---------- */
+function setSyncStatus(s, msg) {
+  SYNC.status = s;
+  const el = document.getElementById('syncChip');
+  if (!el) return;
+  const map = { ok: ['☁️ متزامن', '#10b981'], busy: ['🔄 بيزامن...', '#3b82f6'], offline: ['📴 أوفلاين (هيتزامن لما النت يرجع)', '#f59e0b'], error: ['⚠️ مشكلة في المزامنة', '#f43f5e'], off: ['', '#94a3b8'] };
+  const m = map[s] || map.off;
+  el.textContent = msg || m[0];
+  el.style.color = m[1];
+  el.title = msg || m[0];
+}
+
+/* ---------- auth ---------- */
+function loadSession() {
+  try { const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); if (s && s.refresh && s.email) return s; } catch (e) {}
+  return null;
+}
+function saveSession(s) {
+  _session = s;
+  try { if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(SESSION_KEY); } catch (e) {}
+}
+function authFetch(path, body) {
+  return fetch(SB_URL + '/auth/v1' + path, { method: 'POST', headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .then(function(r) { return r.json().catch(function() { return {}; }).then(function(j) { return { status: r.status, json: j }; }); });
+}
+function sessionFromAuth(j) {
+  return { access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (Number(j.expires_in) || 3600) * 1000, email: (j.user && j.user.email) || (_session && _session.email) || '' };
+}
+let _refreshing = null;
+function refreshSession() {
+  if (_refreshing) return _refreshing;
+  _refreshing = authFetch('/token?grant_type=refresh_token', { refresh_token: _session.refresh }).then(function(r) {
+    _refreshing = null;
+    if (r.status === 200 && r.json.access_token) { saveSession(sessionFromAuth(r.json)); return true; }
+    if (r.status === 400 || r.status === 401 || r.status === 403) { const e = new Error('auth'); e.auth = true; throw e; }
+    throw new Error('refresh failed');
+  }, function(err) { _refreshing = null; throw err; });
+  return _refreshing;
+}
+function sbApi(path, opts) {
+  opts = opts || {};
+  if (!_session) return Promise.reject(new Error('no session'));
+  const go = function() {
+    const headers = Object.assign({ 'apikey': SB_KEY, 'Authorization': 'Bearer ' + _session.access, 'Content-Type': 'application/json' }, opts.headers || {});
+    return fetch(SB_URL + '/rest/v1' + path, { method: opts.method || 'GET', headers: headers, body: opts.body });
+  };
+  const ensure = (_session.exp - Date.now() < 60000) ? refreshSession() : Promise.resolve();
+  return ensure.then(go).then(function(r) {
+    if (r.status === 401) { return refreshSession().then(go); }
+    return r;
+  }).then(function(r) {
+    if (!r.ok) {
+      return r.text().then(function(t) { const e = new Error('HTTP ' + r.status + ' ' + t.slice(0, 200)); e.status = r.status; throw e; });
+    }
+    return r.status === 204 ? null : r.text().then(function(t) { return t ? JSON.parse(t) : null; });
+  });
+}
+
+/* ---------- login overlay ---------- */
+function showAuth(msg, isErr) {
+  const o = document.getElementById('authOverlay');
+  o.style.display = 'flex';
+  const m = document.getElementById('authMsg');
+  m.textContent = msg || '';
+  m.style.color = isErr ? '#fb7185' : '#34d399';
+  document.body.style.overflow = 'hidden';
+  try { if (msg) m.scrollIntoView({ block: 'center' }); } catch (e) {}
+}
+function hideAuth() {
+  document.getElementById('authOverlay').style.display = 'none';
+  document.body.style.overflow = '';
+}
+function authErrText(r) {
+  const j = r.json || {};
+  const parts = [j.error_code, j.msg, j.message, j.error_description, j.error].filter(function(x) {
+    return x && String(x).toLowerCase() !== 'unknown';
+  });
+  const s = parts.join(' ').toLowerCase();
+  if (s.indexOf('email_not_allowed') >= 0) return 'الإيميل ده مش مسموح، اطلب من صاحب التطبيق يضيفه';
+  if (s.indexOf('invalid_credentials') >= 0 || s.indexOf('invalid login') >= 0) return 'الإيميل أو الباسورد غلط';
+  if (s.indexOf('email_not_confirmed') >= 0 || s.indexOf('not confirmed') >= 0) return 'لازم تأكد الإيميل الأول: افتح الرسالة اللي وصلتلك واضغط على الرابط';
+  if (s.indexOf('user_already_exists') >= 0 || s.indexOf('already registered') >= 0) return 'الإيميل ده عنده حساب بالفعل، اضغط دخول';
+  if (s.indexOf('weak_password') >= 0 || s.indexOf('password') >= 0) return 'الباسورد ضعيف، لازم 8 حروف على الأقل';
+  if (s.indexOf('rate') >= 0 || r.status === 429) return 'محاولات كتير، استنى شوية وجرب تاني';
+  if (s.indexOf('signup') >= 0 && s.indexOf('disabled') >= 0) return 'التسجيل مقفول دلوقتي، كلم صاحب التطبيق';
+  return 'حصلت مشكلة (' + (parts[0] || r.status) + ')';
+}
+function doSignIn() {
+  const emailEl = document.getElementById('authEmail');
+  const pwEl = document.getElementById('authPass');
+  const email = emailEl.value.trim().toLowerCase();
+  const pw = pwEl.value;
+  if (!email) { showAuth('اكتب الإيميل الأول', true); try { emailEl.focus(); } catch (e) {} return; }
+  if (!pw) { showAuth('اكتب الباسورد كمان (الخانة اللي تحت الإيميل) وبعدين اضغط دخول', true); try { pwEl.focus(); } catch (e) {} return; }
+  showAuth('جاري الدخول...', false);
+  authFetch('/token?grant_type=password', { email: email, password: pw }).then(function(r) {
+    if (r.status === 200 && r.json.access_token) {
+      saveSession(sessionFromAuth(r.json));
+      pwEl.value = '';
+      startAfterLogin();
+    } else { showAuth(authErrText(r), true); }
+  }, function() { showAuth('مفيش نت، جرب تاني', true); });
+}
+function doSignUp() {
+  const emailEl = document.getElementById('authEmail');
+  const pwEl = document.getElementById('authPass');
+  const email = emailEl.value.trim().toLowerCase();
+  const pw = pwEl.value;
+  if (!email) { showAuth('اكتب الإيميل الأول', true); try { emailEl.focus(); } catch (e) {} return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showAuth('الإيميل مش مظبوط، راجع الكتابة', true); try { emailEl.focus(); } catch (e) {} return; }
+  if (!pw) { showAuth('اكتب الباسورد اللي هتستخدمه في الخانة اللي تحت الإيميل (8 حروف على الأقل)، وبعدين اضغط "إنشاء حساب جديد" تاني', true); try { pwEl.focus(); } catch (e) {} return; }
+  if (pw.length < 8) { showAuth('الباسورد لازم 8 حروف على الأقل', true); try { pwEl.focus(); } catch (e) {} return; }
+  showAuth('جاري إنشاء الحساب...', false);
+  authFetch('/signup?redirect_to=' + encodeURIComponent(location.origin + location.pathname), { email: email, password: pw }).then(function(r) {
+    if (r.status === 200 || r.status === 201) {
+      if (r.json && r.json.access_token) {
+        saveSession(sessionFromAuth(r.json));
+        startAfterLogin();
+      } else {
+        showAuth('تم إنشاء الحساب ✅ دلوقتي افتح إيميلك واضغط على رابط التأكيد، وبعدين ارجع للتطبيق وهتدخل لوحدك.', false);
+        try { document.getElementById('authResend').style.display = ''; } catch (e) {}
+      }
+    } else { showAuth(authErrText(r), true); }
+  }, function() { showAuth('مفيش نت، جرب تاني', true); });
+}
+function doSignOut() {
+  if (!confirm('تسجيل الخروج؟ هيتمسح نسخة البيانات من الجهاز ده (البيانات محفوظة أونلاين وترجع لما تدخل تاني).')) return;
+  clearTimeout(SYNC.timer); clearInterval(SYNC.poll);
+  const finish = function() {
+    saveSession(null);
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    idbOpen().then(function(db) {
+      const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').delete('state');
+      tx.oncomplete = function() { db.close(); location.reload(); };
+      tx.onerror = function() { db.close(); location.reload(); };
+    }).catch(function() { location.reload(); });
+  };
+  /* push whatever is pending first, but do not block sign-out if offline */
+  persistNow();
+  pushChanges().then(finish, finish);
+}
+
+/* ---------- applying remote rows ---------- */
+function orderIdTs(id) {
+  const m = /^[a-z]+_([0-9a-z]+)_/.exec(String(id));
+  return m ? (parseInt(m[1], 36) || 0) : 0;
+}
+function applyRemoteRows(rows) {
+  let changed = false;
+  const maps = {};
+  SYNC_KINDS.forEach(function(k) { maps[k] = null; });
+  function getMap(k) {
+    if (!maps[k]) { const m = new Map(); state[k].forEach(function(r) { m.set(r.id, r); }); maps[k] = { m: m, touched: false }; }
+    return maps[k];
+  }
+  rows.forEach(function(row) {
+    const k = row.kind;
+    if (SYNC_KINDS.indexOf(k) < 0) return;
+    const key = k + ':' + row.id;
+    const mm = getMap(k);
+    const cur = mm.m.get(row.id);
+    if (cur !== undefined && SYNC.base[key] !== undefined && recHash(cur) !== SYNC.base[key]) return; /* local unsynced edit wins */
+    if (row.deleted) {
+      if (cur !== undefined) { mm.m.delete(row.id); mm.touched = true; changed = true; }
+      delete SYNC.base[key];
+    } else if (row.data) {
+      let rec = row.data;
+      if (k === 'orders') rec = { id: String(rec.id), restId: String(rec.restId), riderId: String(rec.riderId), type: rec.type === 'visa' ? 'visa' : 'cash', cash: num(rec.cash), fee: num(rec.fee), riderFee: num(rec.riderFee), zone: String(rec.zone == null ? '' : rec.zone), time: String(rec.time == null ? '' : rec.time), restSettled: !!rec.restSettled, riderSettled: !!rec.riderSettled };
+      const h = recHash(rec);
+      if (cur === undefined || recHash(cur) !== h) { mm.m.set(row.id, rec); mm.touched = true; changed = true; }
+      SYNC.base[key] = h;
+    }
+  });
+  SYNC_KINDS.forEach(function(k) {
+    if (maps[k] && maps[k].touched) {
+      let arr = Array.from(maps[k].m.values());
+      if (k === 'orders') arr.sort(function(a, b) { return orderIdTs(a.id) - orderIdTs(b.id); });
+      if (k === 'archive') arr.sort(function(a, b) { return orderIdTs(b.id) - orderIdTs(a.id); });
+      state[k] = arr;
+    }
+  });
+  return changed;
+}
+
+/* ---------- pull / push ---------- */
+function pullChanges() {
+  let any = false, got = false;
+  function page() {
+    return sbApi('/records?select=kind,id,data,deleted,updated_at&updated_at=gt.' + encodeURIComponent(SYNC.cursor) + '&order=updated_at.asc&limit=1000').then(function(rows) {
+      rows = rows || [];
+      if (rows.length) {
+        got = true;
+        if (applyRemoteRows(rows)) any = true;
+        SYNC.cursor = rows[rows.length - 1].updated_at;
+        if (rows.length >= 1000) { setSyncStatus('busy', '🔄 بيحمّل البيانات... (' + (state.orders.length) + ')'); return page(); }
+      }
+    });
+  }
+  return page().then(function() {
+    if (any) { invalidateCache(); renderAll(); }
+    if (got) { _dirty = true; persistNow(); }
+  });
+}
+function pushChanges() {
+  const up = [];
+  const seen = Object.create(null);
+  SYNC_KINDS.forEach(function(k) {
+    state[k].forEach(function(r) {
+      const key = k + ':' + r.id;
+      seen[key] = 1;
+      const h = recHash(r);
+      if (SYNC.base[key] !== h) up.push({ key: key, h: h, row: { kind: k, id: String(r.id), data: r, deleted: false } });
+    });
+  });
+  Object.keys(SYNC.base).forEach(function(key) {
+    if (!seen[key]) {
+      const i = key.indexOf(':');
+      up.push({ key: key, h: null, row: { kind: key.slice(0, i), id: key.slice(i + 1), data: null, deleted: true } });
+    }
+  });
+  if (!up.length) return Promise.resolve(false);
+  let idx = 0;
+  function batch() {
+    if (idx >= up.length) return Promise.resolve(true);
+    const part = up.slice(idx, idx + 500);
+    return sbApi('/records?on_conflict=kind,id', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(part.map(function(u) { return u.row; })) }).then(function() {
+      part.forEach(function(u) { if (u.h === null) delete SYNC.base[u.key]; else SYNC.base[u.key] = u.h; });
+      idx += 500;
+      return batch();
+    });
+  }
+  return batch().then(function() { _dirty = true; persistNow(); return true; });
+}
+
+function syncNow() {
+  if (!_session || !SYNC.started) return Promise.resolve();
+  if (SYNC.running) { SYNC.again = true; return Promise.resolve(); }
+  SYNC.running = true;
+  setSyncStatus('busy');
+  return pullChanges().then(pushChanges).then(function() {
+    SYNC.lastOk = Date.now();
+    setSyncStatus('ok');
+  }).catch(function(e) {
+    if (e && e.auth) { saveSession(null); SYNC.started = false; showAuth('انتهت الجلسة، ادخل تاني', true); return; }
+    if (e && e.status === 403) { setSyncStatus('error', '⚠️ الحساب ده مش مسموحله'); return; }
+    setSyncStatus((navigator.onLine === false || (e && /Failed to fetch|NetworkError|Load failed/i.test(String(e.message)))) ? 'offline' : 'error', e && e.status ? ('⚠️ مشكلة في المزامنة (' + e.status + ')') : undefined);
+  }).then(function() {
+    SYNC.running = false;
+    if (SYNC.again) { SYNC.again = false; setTimeout(syncNow, 500); }
+  });
+}
+function syncSoon() {
+  if (!SYNC.started) return;
+  clearTimeout(SYNC.timer);
+  SYNC.timer = setTimeout(syncNow, 1200);
+}
+
+function checkAllowed() {
+  return sbApi('/allowed_users?select=email,is_admin&email=eq.' + encodeURIComponent(_session.email)).then(function(rows) {
+    if (!rows || !rows.length) return false;
+    SYNC.isAdmin = !!rows[0].is_admin;
+    return true;
+  });
+}
+
+function startAfterLogin() {
+  setSyncStatus('busy');
+  checkAllowed().then(function(ok) {
+    if (!ok) {
+      saveSession(null);
+      showAuth('الحساب ده مش مسموحله يدخل. اطلب من صاحب التطبيق يضيف إيميلك من قايمة الحسابات، وبعدين جرب تاني.', true);
+      return;
+    }
+    hideAuth();
+    document.getElementById('acctBtn').style.display = '';
+    SYNC.started = true;
+    syncNow();
+    clearInterval(SYNC.poll);
+    SYNC.poll = setInterval(function() { if (document.visibilityState === 'visible') syncNow(); }, 20000);
+  }).catch(function(e) {
+    if (e && e.auth) { saveSession(null); showAuth('انتهت الجلسة، ادخل تاني', true); return; }
+    /* offline start with a saved session: work from the local copy */
+    hideAuth();
+    document.getElementById('acctBtn').style.display = '';
+    SYNC.started = true;
+    setSyncStatus('offline');
+    SYNC.poll = setInterval(function() { if (document.visibilityState === 'visible') syncNow(); }, 20000);
+  });
+}
+window.addEventListener('online', function() { syncSoon(); });
+document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible') syncSoon(); });
+
+/* ---------- account modal (sign out, users list for the owner) ---------- */
+function openAcct() {
+  const o = document.getElementById('acctOverlay');
+  o.style.display = 'flex';
+  document.getElementById('acctEmail').textContent = (_session && _session.email) || '';
+  document.getElementById('acctAdmin').style.display = SYNC.isAdmin ? '' : 'none';
+  document.getElementById('acctInfo').textContent = SYNC.lastOk ? ('آخر مزامنة: ' + new Date(SYNC.lastOk).toLocaleTimeString('ar-EG')) : '';
+  if (SYNC.isAdmin) loadUsers();
+}
+function closeAcct() { document.getElementById('acctOverlay').style.display = 'none'; }
+function loadUsers() {
+  const box = document.getElementById('acctUsers');
+  sbApi('/allowed_users?select=email,is_admin&order=created_at.asc').then(function(rows) {
+    box.textContent = '';
+    (rows || []).forEach(function(u) {
+      const row = document.createElement('div');
+      row.className = 'acct-row';
+      const sp = document.createElement('span');
+      sp.textContent = u.email + (u.is_admin ? ' (صاحب التطبيق)' : '');
+      row.appendChild(sp);
+      if (!u.is_admin) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'acct-x'; b.textContent = 'حذف';
+        b.addEventListener('click', function() {
+          if (!confirm('تشيل ' + u.email + ' من الحسابات المسموحة؟')) return;
+          sbApi('/allowed_users?email=eq.' + encodeURIComponent(u.email), { method: 'DELETE' }).then(loadUsers).catch(function() { alert('مقدرتش أحذف، جرب تاني'); });
+        });
+        row.appendChild(b);
+      }
+      box.appendChild(row);
+    });
+  }).catch(function() { box.textContent = 'مقدرتش أحمّل القايمة'; });
+}
+function addUser() {
+  const inp = document.getElementById('acctNewEmail');
+  const email = inp.value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('اكتب إيميل صحيح'); return; }
+  sbApi('/allowed_users', { method: 'POST', headers: { 'Prefer': 'resolution=ignore-duplicates,return=minimal' }, body: JSON.stringify({ email: email, is_admin: false }) })
+    .then(function() { inp.value = ''; loadUsers(); })
+    .catch(function() { alert('مقدرتش أضيف الإيميل، جرب تاني'); });
+}
+
+function consumeAuthHash() {
+  const h = location.hash || '';
+  if (h.indexOf('access_token=') < 0 && h.indexOf('error') < 0) return null;
+  const p = new URLSearchParams(h.replace(/^#/, ''));
+  const err = p.get('error_description') || p.get('error');
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  if (p.get('access_token')) {
+    saveSession({ access: p.get('access_token'), refresh: p.get('refresh_token') || '', exp: Date.now() + (Number(p.get('expires_in')) || 3600) * 1000, email: p.get('email') || '' });
+    return 'ok';
+  }
+  return err ? 'error' : null;
+}
+function authBoot() {
+  const hashRes = consumeAuthHash();
+  _session = loadSession();
+  document.getElementById('authResend').addEventListener('click', function() {
+    const email = document.getElementById('authEmail').value.trim().toLowerCase();
+    if (!email) { showAuth('اكتب الإيميل الأول عشان أبعتلك الرسالة', true); return; }
+    showAuth('جاري إرسال الرسالة...', false);
+    authFetch('/resend?redirect_to=' + encodeURIComponent(location.origin + location.pathname), { email: email, type: 'signup' }).then(function(r) {
+      if (r.status === 200 || r.status === 201) showAuth('بعتها تاني ✅ بص في الإيميل (وكمان Spam) واضغط الرابط.', false);
+      else showAuth(authErrText(r), true);
+    }, function() { showAuth('مفيش نت، جرب تاني', true); });
+  });
+  document.getElementById('authBtnIn').addEventListener('click', doSignIn);
+  document.getElementById('authBtnUp').addEventListener('click', doSignUp);
+  document.getElementById('authPass').addEventListener('keydown', function(e) { if (e.key === 'Enter') doSignIn(); });
+  document.getElementById('acctBtn').addEventListener('click', openAcct);
+  document.getElementById('acctClose').addEventListener('click', closeAcct);
+  document.getElementById('acctOut').addEventListener('click', doSignOut);
+  document.getElementById('acctSync').addEventListener('click', function() { closeAcct(); syncNow(); });
+  document.getElementById('acctAdd').addEventListener('click', addUser);
+  if (hashRes === 'ok') { hideAuth(); startAfterLogin(); }
+  else if (hashRes === 'error') showAuth('رابط التأكيد ده مش شغال (ممكن يكون استخدم قبل كده أو انتهت مدته). سجل دخول بالإيميل والباسورد، أو اطلب رسالة تأكيد جديدة.', true);
+  else if (_session) { showAuth('جاري التحميل...', false); startAfterLogin(); }
+  else showAuth('', false);
+}
+
+function initApp() {
+  loadData();
+  invalidateCache();
+  renderAll();
+  const go = function() { authBoot(); };
+  loadFromIdb().then(go, go);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+else initApp();
+</script>
+
+
+</body></html>
