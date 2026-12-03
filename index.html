@@ -161,6 +161,9 @@ input,select,textarea{font-family:inherit}
   <div class="field"><label>رقم الواتساب</label><input id="entPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
   <div class="field" id="entZonesWrap"><label>المناطق اللي بيشتغل فيها</label><input id="entZones" placeholder="مثال: الحصري، زايد"></div>
   <div class="field" id="entFeeWrap"><label id="entFeeLabel">الخدمة الافتراضية ج.م</label><input id="entFee" type="number" inputmode="decimal" min="0" step="any" placeholder="اختياري"></div>
+  <div class="field" id="entPeriodWrap"><label>الكاش بيتحاسب كل يوم. الخدمات تتحاسب كل:</label><select id="entPeriod"><option value="0">كل يوم (عادي)</option><option value="7">أسبوع (7 أيام)</option><option value="10">10 أيام</option><option value="15">15 يوم</option><option value="30">شهر (30 يوم)</option><option value="c">عدد أيام تاني</option></select>
+   <input id="entPeriodDays" type="number" inputmode="numeric" min="1" max="365" placeholder="عدد الأيام" style="display:none;margin-top:8px">
+   <label style="margin-top:8px">بداية الفترة الحالية</label><input id="entPeriodStart" type="date"></div>
   <div class="modal-actions">
     <button type="button" class="btn btn-ghost" data-action="close-modal" data-modal="entityModal">إلغاء</button>
     <button type="button" class="btn btn-emerald" data-action="save-entity">حفظ ✅</button>
@@ -207,7 +210,7 @@ function num(v){const n=Number(v);return isFinite(n)?n:0}
 let _idSeq=0;
 function newId(p){_idSeq++;return p+Date.now().toString(36)+'_'+_idSeq.toString(36)+Math.floor(Math.random()*1296).toString(36)}
 function orderIdTs(id){const m=/^[a-z]+_([0-9a-z]+)_/.exec(String(id));return m?(parseInt(m[1],36)||0):0}
-function normOrder(o){return{id:String(o.id),restId:String(o.restId),riderId:String(o.riderId),type:o.type==='visa'?'visa':'cash',cash:o.type==='visa'?0:num(o.cash),fee:num(o.fee),riderFee:num(o.riderFee),zone:String(o.zone==null?'':o.zone),time:String(o.time==null?'':o.time),restSettled:!!o.restSettled,riderSettled:!!o.riderSettled,status:o.status==='pending'?'pending':'delivered',by:String(o.by==null?'':o.by)}}
+function normOrder(o){return{id:String(o.id),restId:String(o.restId),riderId:String(o.riderId),type:o.type==='visa'?'visa':'cash',cash:o.type==='visa'?0:num(o.cash),fee:num(o.fee),riderFee:num(o.riderFee),zone:String(o.zone==null?'':o.zone),time:String(o.time==null?'':o.time),restSettled:!!o.restSettled,riderSettled:!!o.riderSettled,status:o.status==='pending'?'pending':'delivered',by:String(o.by==null?'':o.by),feeSettled:!!o.feeSettled}}
 function isManager(){return state.user&&(state.user.role==='admin'||state.user.role==='manager')}
 function can(p){const u=state.user;if(!u)return false;if(u.role==='admin'||u.role==='manager')return true;if(u.role==='supervisor')return !!(u.perms&&u.perms[p]);return false}
 function showToast(msg,withUndo){const bar=document.getElementById('toastBar');document.getElementById('toastMsg').textContent=msg;document.getElementById('toastUndoBtn').style.display=withUndo?'inline-flex':'none';bar.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(function(){bar.classList.remove('show')},5000)}
@@ -259,7 +262,7 @@ function syncSoon(){if(!SYNC.started)return;clearTimeout(SYNC.timer);SYNC.timer=
 function startSync(){SYNC.started=true;syncNow();clearInterval(SYNC.poll);SYNC.poll=setInterval(function(){if(document.visibilityState==='visible')syncNow()},15000)}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')syncNow()});
 /* ---------- local persistence ---------- */
-function serializeState(){const orders=state.orders.map(function(o){return[o.id,o.restId,o.riderId,o.type==='visa'?1:0,o.cash,o.fee,o.riderFee,o.zone,o.time,o.restSettled?1:0,o.riderSettled?1:0,o.status,o.by]});
+function serializeState(){const orders=state.orders.map(function(o){return[o.id,o.restId,o.riderId,o.type==='visa'?1:0,o.cash,o.fee,o.riderFee,o.zone,o.time,o.restSettled?1:0,o.riderSettled?1:0,o.status,o.by,o.feeSettled?1:0]});
  return JSON.stringify({v:8,savedAt:Date.now(),tab:state.tab,restaurants:state.restaurants,riders:state.riders,orders:orders,archive:state.archive,sb:SYNC.base,sbc:SYNC.cursor})}
 function persistNow(){const str=serializeState();try{localStorage.setItem(STORAGE_KEY,str)}catch(e){idbPut(str)}}
 let _persistT=null;
@@ -267,9 +270,9 @@ function saveData(){invalidateCache();renderAll();clearTimeout(_persistT);_persi
 function idbOpen(){return new Promise(function(res,rej){const rq=indexedDB.open('kisho_omp',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('kv')};rq.onsuccess=function(){res(rq.result)};rq.onerror=function(){rej(rq.error)}})}
 function idbPut(str){idbOpen().then(function(db){const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(str,'state')}).catch(function(){})}
 function idbGet(){return idbOpen().then(function(db){return new Promise(function(res){const rq=db.transaction('kv').objectStore('kv').get('state');rq.onsuccess=function(){res(rq.result||null)};rq.onerror=function(){res(null)}})}).catch(function(){return null})}
-function applyLoaded(p){state.restaurants=(p.restaurants||[]).map(function(r){return{id:String(r.id),name:String(r.name==null?'':r.name),phone:String(r.phone==null?'':r.phone),defFee:(r.defFee==null||r.defFee==='')?null:num(r.defFee)}});
+function applyLoaded(p){state.restaurants=(p.restaurants||[]).map(function(r){return{id:String(r.id),name:String(r.name==null?'':r.name),phone:String(r.phone==null?'':r.phone),defFee:(r.defFee==null||r.defFee==='')?null:num(r.defFee),periodDays:num(r.periodDays)||0,periodStart:num(r.periodStart)||0}});
  state.riders=(p.riders||[]).map(function(r){return{id:String(r.id),name:String(r.name==null?'':r.name),phone:String(r.phone==null?'':r.phone),zones:String(r.zones==null?'':r.zones),defRiderFee:(r.defRiderFee==null||r.defRiderFee==='')?null:num(r.defRiderFee)}});
- state.orders=(p.orders||[]).map(function(o){if(Array.isArray(o)){return normOrder({id:o[0],restId:o[1],riderId:o[2],type:o[3]===1?'visa':'cash',cash:num(o[4]),fee:num(o[5]),riderFee:num(o[6]),zone:o[7]||'',time:o[8]||'',restSettled:!!o[9],riderSettled:!!o[10],status:o[11],by:o[12]||''})}return normOrder(o)});
+ state.orders=(p.orders||[]).map(function(o){if(Array.isArray(o)){return normOrder({id:o[0],restId:o[1],riderId:o[2],type:o[3]===1?'visa':'cash',cash:num(o[4]),fee:num(o[5]),riderFee:num(o[6]),zone:o[7]||'',time:o[8]||'',restSettled:!!o[9],riderSettled:!!o[10],status:o[11],by:o[12]||'',feeSettled:!!o[13]})}return normOrder(o)});
  state.archive=Array.isArray(p.archive)?p.archive:[];
  if(p.sb&&typeof p.sb==='object'){SYNC.base=p.sb;SYNC.cursor=p.sbc||SYNC.cursor}
  if(p.tab)state.tab=p.tab;state.selectedRestId=null;state.selectedRiderId=null;state.selected={}}
@@ -277,19 +280,34 @@ function loadLocal(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){con
  idbGet().then(function(str){if(str){try{const p=JSON.parse(str);if(p&&Array.isArray(p.orders)){applyLoaded(p);renderAll()}}catch(e){}}})}
 /* ---------- stats ---------- */
 function getCache(){if(_cache)return _cache;const byRest=new Map(),byRider=new Map();
- const g={restActive:0,restCashN:0,restVisaN:0,restCash:0,restFees:0,riderCash:0,riderShare:0,profit:0,pending:0};
+ const byRestFee=new Map();const g={restActive:0,restCashN:0,restVisaN:0,restCash:0,restFees:0,riderCash:0,riderShare:0,profit:0,pending:0};
  const orders=state.orders;
  for(let k=orders.length-1;k>=0;k--){const o=orders[k];
   if(o.status==='pending'&&!o.restSettled)g.pending++;
+  if(!o.feeSettled){let f=byRestFee.get(o.restId);if(!f){f=[];byRestFee.set(o.restId,f)}f.push(o)}
   if(!o.restSettled){let a=byRest.get(o.restId);if(!a){a=[];byRest.set(o.restId,a)}a.push(o);g.restActive++;if(o.type==='cash'){g.restCashN++;g.restCash+=o.cash}else g.restVisaN++;g.restFees+=o.fee;g.profit+=(o.fee-o.riderFee)}
   if(!o.riderSettled){let b=byRider.get(o.riderId);if(!b){b=[];byRider.set(o.riderId,b)}b.push(o);if(o.status!=='pending'){if(o.type==='cash')g.riderCash+=o.cash;g.riderShare+=o.riderFee}}}
- _cache={byRest:byRest,byRider:byRider,g:g,restStats:new Map(),riderStats:new Map()};return _cache}
+ _cache={byRest:byRest,byRestFee:byRestFee,byRider:byRider,g:g,restStats:new Map(),riderStats:new Map()};return _cache}
 const EMPTY_LIST=[];
+const DAY_MS=86400000;
+function startOfDay(t){const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
+function fmtD(t){const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)}
+function periodName(n){return n===7?'أسبوعي':n===10?'كل 10 أيام':n===15?'كل 15 يوم':n===30?'شهري':'كل '+n+' يوم'}
+function restPeriod(r){if(!r||!(r.periodDays>0)||!(r.periodStart>0))return null;const end=r.periodStart+r.periodDays*DAY_MS;const now=Date.now();
+ return{days:r.periodDays,start:r.periodStart,end:end,due:now>=end,daysLeft:Math.max(0,Math.ceil((end-now)/DAY_MS)),label:periodName(r.periodDays),range:fmtD(r.periodStart)+' - '+fmtD(end-DAY_MS)}}
+function periodLine(r){const p=restPeriod(r);if(!p)return'';return '📅 خدمات '+p.label+' ('+p.range+')'+(p.due?' ⏰ حان موعد حساب الخدمات':' · باقي '+p.daysLeft+' يوم')}
+function oldestActiveTs(restId){let m=0;state.orders.forEach(function(o){if(o.restId===restId&&!o.restSettled){const t=orderIdTs(o.id);if(t&&(!m||t<m))m=t}});return m}
+function advancePeriod(r){const p=restPeriod(r);if(!p)return;r.periodStart=Date.now()<p.end?startOfDay(Date.now()):p.end}
+
 function calcRestStats(restId){const c=getCache();let st=c.restStats.get(restId);if(st)return st;const active=c.byRest.get(restId)||EMPTY_LIST;
  let cashCount=0,totalCash=0,totalFees=0,pendingN=0;
  for(let k=0;k<active.length;k++){const o=active[k];if(o.type==='cash'){cashCount++;totalCash+=o.cash}totalFees+=o.fee;if(o.status==='pending')pendingN++}
  totalCash=roundMoney(totalCash);totalFees=roundMoney(totalFees);
  st={active:active,count:active.length,cashCount:cashCount,visaCount:active.length-cashCount,totalCash:totalCash,totalFees:totalFees,net:roundMoney(totalCash-totalFees),pendingN:pendingN,isSettled:active.length===0};
+ const _r=state.restaurants.find(function(x){return x.id===restId});const _p=restPeriod(_r);st.period=_p;
+ if(_p){st.net=totalCash;const fl=c.byRestFee.get(restId)||EMPTY_LIST;const due=[];let later=0;
+  for(let q=0;q<fl.length;q++){const t=orderIdTs(fl[q].id);if(t&&t>=_p.end)later++;else due.push(fl[q])}
+  let fs=0;for(let q=0;q<due.length;q++)fs+=due[q].fee;st.feeList=due;st.feeCount=due.length;st.feeTotal=roundMoney(fs);st.feeLater=later}
  c.restStats.set(restId,st);return st}
 function calcRiderStats(riderId){const c=getCache();let st=c.riderStats.get(riderId);if(st)return st;const active=c.byRider.get(riderId)||EMPTY_LIST;
  let cashCount=0,totalCash=0,riderShare=0,pendingN=0,visaCount=0;
@@ -300,7 +318,7 @@ function calcRiderStats(riderId){const c=getCache();let st=c.riderStats.get(ride
  c.riderStats.set(riderId,st);return st}
 function zeroOutRestaurant(restId){const r=state.restaurants.find(function(x){return x.id===restId});const st=calcRestStats(restId);if(st.count===0)return false;
  state.archive.unshift({id:newId('ar_'),kind:'مطعم',title:r?r.name:'مطعم',entityId:restId,count:st.count,cash:st.totalCash,fees:st.totalFees,net:st.net,orderIds:st.active.map(function(o){return o.id}),time:new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}),date:new Date().toLocaleDateString('ar-EG')});
- st.active.forEach(function(o){o.restSettled=true});return true}
+ st.active.forEach(function(o){o.restSettled=true;if(!st.period)o.feeSettled=true});return true}
 function zeroOutRider(riderId){const d=state.riders.find(function(x){return x.id===riderId});const st=calcRiderStats(riderId);if(st.count===0)return false;
  state.archive.unshift({id:newId('ar_'),kind:'طيار',title:d?d.name:'طيار',entityId:riderId,count:st.count,cash:st.totalCash,fees:st.riderShare,net:st.netToPayManager,orderIds:st.active.map(function(o){return o.id}),time:new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}),date:new Date().toLocaleDateString('ar-EG')});
  st.active.forEach(function(o){o.riderSettled=true});return true}
@@ -310,13 +328,14 @@ function closeAllAccounts(){const activeRests=state.restaurants.filter(function(
  takeSnapshot('تم تقفيل كل الحسابات ✅');
  activeRests.forEach(function(r){zeroOutRestaurant(r.id)});activeRiders.forEach(function(d){zeroOutRider(d.id)});saveData()}
 function restoreArchiveItem(archId){const idx=state.archive.findIndex(function(a){return a.id===archId});if(idx===-1)return;const item=state.archive[idx];const idSet=new Set(item.orderIds);
- state.orders.forEach(function(o){if(idSet.has(o.id)){if(item.kind==='مطعم')o.restSettled=false;if(item.kind==='طيار')o.riderSettled=false}});
+ state.orders.forEach(function(o){if(idSet.has(o.id)){if(item.kind==='مطعم')o.restSettled=false;if(item.kind==='خدمات مطعم')o.feeSettled=false;if(item.kind==='طيار')o.riderSettled=false}});
+ if(item.kind==='خدمات مطعم'&&item.prevStart){const _rr=state.restaurants.find(function(x){return x.id===item.entityId});if(_rr&&_rr.periodDays>0)_rr.periodStart=item.prevStart}
  state.archive.splice(idx,1);saveData();showToast('تم استرجاع حساب '+item.title+' ✅',false)}
 /* ---------- WhatsApp ---------- */
 function formatWA(phone){let c=String(phone||'').replace(/\D/g,'');if(!c)return'';if(c.startsWith('01'))c='2'+c;else if(!c.startsWith('20')&&c.length===10)c='20'+c;return c}
 function getWhatsAppHref(phone,text){const w=formatWA(phone);const e=encodeURIComponent(text);return w?('https://wa.me/'+w+'?text='+e):('https://wa.me/?text='+e)}
 function buildRestMessage(restId){const r=state.restaurants.find(function(x){return x.id===restId});if(!r)return'';const st=calcRestStats(restId);
- const netLine=st.net>=0?('✅ *الصافي ليكم (هندفعه للمطعم):* '+st.net+' ج.م'):('⚠️ *الصافي عليكم (مطلوب من المطعم):* '+Math.abs(st.net)+' ج.م');
+ const netLine=st.period?('💵 *الكاش المستحق للمطعم اليوم:* '+st.totalCash+' ج.م\n🛵 *خدمات متراكمة ('+st.period.label+' '+st.period.range+'):* '+st.feeTotal+' ج.م ('+st.feeCount+' أوردر)'):st.net>=0?('✅ *الصافي ليكم (هندفعه للمطعم):* '+st.net+' ج.م'):('⚠️ *الصافي عليكم (مطلوب من المطعم):* '+Math.abs(st.net)+' ج.م');
  const riderById=new Map(state.riders.map(function(d){return[d.id,d]}));
  const lines=st.active.slice(0,MSG_MAX_LINES).map(function(o,i){const rd=riderById.get(o.riderId);const payTxt=o.type==='cash'?('كاش '+o.cash+'ج'):'فيزا (0 كاش)';return(i+1)+'. ['+payTxt+'] منطقة: '+o.zone+' | خدمة: '+o.fee+'ج | طيار: '+(rd?rd.name:'-')}).join('\n');
  return '🧾 *كشف حساب مطعم: '+r.name+'*\n━━━━━━━━━━━━━━\n📦 *إجمالي الأوردرات:* '+st.count+' أوردر ('+st.cashCount+' كاش + '+st.visaCount+' فيزا)\n💵 *إجمالي الكاش المحصل:* '+st.totalCash+' ج.م\n🛵 *إجمالي الخدمات:* '+st.totalFees+' ج.م\n━━━━━━━━━━━━━━\n'+netLine+'\n━━━━━━━━━━━━━━\n📋 *تفاصيل الريسيتات:*\n'+(lines||'لا توجد أوردرات نشطة')+(st.active.length>MSG_MAX_LINES?('\n... و'+(st.active.length-MSG_MAX_LINES)+' أوردر كمان (الإجماليات شاملة الكل)'):'')}
@@ -366,9 +385,9 @@ function canvasesToPdfBlob(pages){const enc=new TextEncoder();const parts=[];let
 function buildRestPdf(restId){const r=state.restaurants.find(function(x){return x.id===restId});const st=calcRestStats(restId);
  const riderById=new Map(state.riders.map(function(d){return[d.id,d]}));
  const rows=st.active.slice().reverse().map(function(o,i){const rd=riderById.get(o.riderId);return[String(i+1),o.type==='cash'?'كاش':'فيزا',o.type==='cash'?String(o.cash):'0',String(o.fee),rd?rd.name:'-',o.zone||'-']});
- return canvasesToPdfBlob(drawStatementPages({title:'كشف تقفيل حساب مطعم',name:r?r.name:'',dateStr:stmtDate(),
-  summary:[['عدد الأوردرات',st.count+' أوردر'],['أوردرات كاش',String(st.cashCount)],['أوردرات فيزا',String(st.visaCount)],['إجمالي الكاش',st.totalCash+' ج.م'],['إجمالي الخدمات (كاش وفيزا)',st.totalFees+' ج.م']],
-  netVal:st.net,netLabel:st.net>=0?'الصافي = الكاش - الخدمات (الإدارة تدفع للمطعم)':'الصافي = الكاش - الخدمات (المطعم يدفع للإدارة)',netText:Math.abs(st.net)+' ج.م',
+ return canvasesToPdfBlob(drawStatementPages({title:'كشف تقفيل حساب مطعم',name:(r?r.name:'')+(st.period?(' - خدمات '+st.period.label):''),dateStr:stmtDate(),
+  summary:[['عدد الأوردرات',st.count+' أوردر'],['أوردرات كاش',String(st.cashCount)],['أوردرات فيزا',String(st.visaCount)],['إجمالي الكاش',st.totalCash+' ج.م'],['إجمالي الخدمات (كاش وفيزا)',st.totalFees+' ج.م']].concat(st.period?[['خدمات متراكمة للفترة',st.feeTotal+' ج.م ('+st.feeCount+' أوردر)']]:[]),
+  netVal:st.net,netLabel:st.period?'الكاش المستحق للمطعم (الخدمات بتتحسب آخر الفترة)':(st.net>=0?'الصافي = الكاش - الخدمات (الإدارة تدفع للمطعم)':'الصافي = الكاش - الخدمات (المطعم يدفع للإدارة)'),netText:Math.abs(st.net)+' ج.م',
   cols:['#','الدفع','الكاش','الخدمة','الطيار','المنطقة'],widths:[70,130,150,150,300,270],rows:rows}))}
 function buildRiderPdf(riderId){const d=state.riders.find(function(x){return x.id===riderId});const st=calcRiderStats(riderId);
  const restById=new Map(state.restaurants.map(function(x){return[x.id,x]}));
@@ -435,16 +454,33 @@ function mgmtActionBar(){if(!isManager()&&!can('add_receipt')&&!can('close_accou
  if(can('close_accounts'))h+='<button class="btn btn-purple btn-sm" data-action="close-all">🔒 تقفيل الكل</button>';
  if(can('backup'))h+='<button class="btn btn-ghost btn-sm" data-action="export-backup">💾 نسخة احتياطية</button><button class="btn btn-ghost btn-sm" data-action="import-backup">📥 استرجاع نسخة</button><input type="file" id="importBackupInput" accept=".json" style="display:none">';
  return h+'</div>'}
+
+function buildRestFeePdf(restId){const r=state.restaurants.find(function(x){return x.id===restId});const st=calcRestStats(restId);
+ const rows=st.feeList.slice().sort(function(a,b){return orderIdTs(a.id)-orderIdTs(b.id)}).map(function(o,i){const t=orderIdTs(o.id);return[String(i+1),t?fmtD(t):'-',o.type==='cash'?'كاش':'فيزا',String(o.fee),o.zone||'-']});
+ return canvasesToPdfBlob(drawStatementPages({title:'كشف خدمات مطعم',name:(r?r.name:'')+(st.period?(' - '+st.period.label+' ('+st.period.range+')'):''),dateStr:stmtDate(),
+  summary:[['عدد الأوردرات',st.feeCount+' أوردر'],['إجمالي الخدمات',st.feeTotal+' ج.م']],
+  netVal:-st.feeTotal,netLabel:'الخدمات المستحقة على المطعم للفترة',netText:st.feeTotal+' ج.م',
+  cols:['#','التاريخ','الدفع','الخدمة','المنطقة'],widths:[70,200,200,200,380],rows:rows}))}
+function closeRestaurantFees(restId){const r=state.restaurants.find(function(x){return x.id===restId});if(!r||!can('close_accounts'))return;const st=calcRestStats(restId);if(!st.period)return;
+ if(st.feeCount===0){if(!window.confirm('مفيش خدمات متراكمة في الفترة دي. تنقل للفترة الجاية؟'))return;takeSnapshot('الفترة اتنقلت');advancePeriod(r);saveData();return}
+ if(!window.confirm('تقفيل خدمات '+r.name+' عن الفترة؟ ('+st.feeCount+' أوردر، الخدمات '+st.feeTotal+' ج.م)'))return;
+ let blob;try{blob=buildRestFeePdf(restId)}catch(e){showToast('حصلت مشكلة في عمل الـ PDF، الخدمات لم تتقفل',false);return}
+ takeSnapshot('تم تقفيل خدمات '+r.name+' ✅');
+ const ids=st.feeList.map(function(o){return o.id});const prev=r.periodStart;
+ state.archive.unshift({id:newId('ar_'),kind:'خدمات مطعم',title:r.name,entityId:restId,count:st.feeCount,cash:0,fees:st.feeTotal,net:-st.feeTotal,orderIds:ids,prevStart:prev,time:new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}),date:new Date().toLocaleDateString('ar-EG')});
+ st.feeList.forEach(function(o){o.feeSettled=true});advancePeriod(r);saveData();
+ deliverPdf(blob,'خدمات-'+r.name.replace(/[\\/:*?"<>|]/g,'')+'.pdf',r.phone,'كشف خدمات '+r.name)}
 function renderRestaurantsView(){const area=document.getElementById('contentArea');
  let list=state.restaurants.map(function(r){return{r:r,st:calcRestStats(r.id)}});
  const q=state.searchQuery.trim();if(q)list=list.filter(function(x){return x.r.name.indexOf(q)!==-1});
- list=list.filter(function(x){return matchesFilter(x.st)});
+ list=list.filter(function(x){return matchesFilter(x.st)||(x.st.period&&x.st.feeCount>0&&state.filter!=='settled')});
  if(state.sort==='amount')list.sort(function(a,b){return Math.abs(b.st.net)-Math.abs(a.st.net)});
+ else list.sort(function(a,b){const da=a.st.period&&a.st.period.due?0:1,db=b.st.period&&b.st.period.due?0:1;return da-db});
  let html=mgmtActionBar()+toolbarHtml(true);
  if(!list.length)html+='<div class="empty-state"><div class="big">🍽️</div>مفيش مطاعم هنا'+(can('manage_rest')?' — اضغط "+ مطعم" عشان تضيف أول واحد':'')+'</div>';
  else html+='<div class="tiles-grid">'+list.map(function(x){const r=x.r,st=x.st;
   return '<div class="entity-tile '+(st.isSettled?'settled':'')+'" data-action="open-rest" data-id="'+r.id+'"><div class="tile-name">'+escHtml(r.name)+'</div>'
-  +'<div class="tile-sub">'+(st.isSettled?'✅ مقفول':st.count+' أوردر نشط')+(st.pendingN?' | 🛵 '+st.pendingN+' في الطريق':'')+'</div>'
+  +'<div class="tile-sub">'+(st.isSettled?'✅ مقفول':st.count+' أوردر نشط')+(st.pendingN?' | 🛵 '+st.pendingN+' في الطريق':'')+'</div>'+(st.period?'<div class="tile-sub" style="color:'+(st.period.due?'#fda4af;font-weight:900':'var(--amber)')+'">'+periodLine(r)+' · متراكم '+st.feeTotal+' ج</div>':'')
   +'<div class="tile-nums"><span>💵 '+st.totalCash+'</span><span>🛵 '+st.totalFees+'</span><span style="color:'+(st.net>=0?'#6ee7b7':'#fda4af')+'">صافي '+Math.abs(st.net)+'</span></div></div>'}).join('')+'</div>';
  area.innerHTML=html}
 function renderRidersView(){const area=document.getElementById('contentArea');
@@ -487,14 +523,16 @@ function renderDetail(kind,id){const isRest=kind==='rest';const area=document.ge
  if(isRest&&can('manage_rest'))html+='<button class="btn btn-ghost btn-sm" data-action="edit-rest" data-id="'+id+'">✏️ تعديل</button>';
  if(!isRest&&can('manage_rider'))html+='<button class="btn btn-ghost btn-sm" data-action="edit-rider" data-id="'+id+'">✏️ تعديل</button>';
  html+='</div>';
+ if(isRest&&st.period)html+='<div class="section-title" style="color:'+(st.period.due?'var(--rose)':'var(--amber)')+'">'+periodLine(e)+'</div><div class="stats-grid">'+statCard('خدمات متراكمة للفترة',st.feeTotal+' ج.م',st.feeCount+' أوردر'+(st.feeLater?(' (+'+st.feeLater+' للفترة الجاية)'):''),'var(--amber)')+'</div>';
  html+='<div class="stats-grid">'
   +statCard('أوردرات نشطة',st.count,'', '#fff')
   +statCard(isRest?'إجمالي الكاش':'الكاش في العهدة',(isRest?st.totalCash:st.totalCash)+' ج.م','','var(--emerald)')
   +statCard(isRest?'إجمالي الخدمات':'خدماته',(isRest?st.totalFees:st.riderShare)+' ج.م','','var(--amber)')
-  +statCard('الصافي',Math.abs(netVal)+' ج.م',netVal>=0?(isRest?'للمطعم':'يسلمه للإدارة'):(isRest?'على المطعم':'له عند الإدارة'),netVal>=0?'var(--emerald)':'var(--rose)')+'</div>';
+  +statCard('الصافي',Math.abs(netVal)+' ج.م',netVal>=0?(isRest?(st.period?'كاش للمطعم (الخدمات آخر الفترة)':'للمطعم'):'يسلمه للإدارة'):(isRest?'على المطعم':'له عند الإدارة'),netVal>=0?'var(--emerald)':'var(--rose)')+'</div>';
  html+='<div class="toolbar">';
  if(can('add_receipt'))html+='<button class="btn btn-emerald btn-sm" data-action="add-receipt" data-'+kind+'="'+id+'">🧾 ريسيت جديد</button>';
  if(can('close_accounts'))html+='<button class="btn btn-purple btn-sm" data-action="close-entity" data-kind="'+kind+'" data-id="'+id+'">🔒 تقفيل + PDF</button>';
+ if(isRest&&st.period&&can('close_accounts'))html+='<button class="btn btn-amber btn-sm" data-action="close-fees" data-id="'+id+'">🧾 تقفيل الخدمات (آخر الفترة)</button>';
  html+='</div>';
  if(active.length&&can('delete_receipt'))html+='<div class="bulk-bar '+(selCount?'show':'')+'" id="bulkBar"><span>'+selCount+' مختار</span><button class="btn btn-ghost btn-sm" data-action="select-all-receipts">تحديد الكل ('+active.length+')</button><button class="btn btn-ghost btn-sm" data-action="select-none">إلغاء التحديد</button><button class="btn btn-rose btn-sm" data-action="bulk-delete">🗑️ حذف المختار</button></div>';
  html+='<div class="section-title">الريسيتات النشطة ('+active.length+')</div>';
@@ -507,7 +545,7 @@ function renderArchive(){const area=document.getElementById('contentArea');
  if(!state.archive.length){area.innerHTML=html+'<div class="empty-state"><div class="big">🗂️</div>الأرشيف فاضي — الحسابات اللي تقفلها تيجي هنا</div>';return}
  html+='<div class="section-title">الحسابات المتقفلة ('+state.archive.length+')</div>';
  html+=state.archive.slice(0,state.limit).map(function(a){
-  return '<div class="receipt-row"><div class="rc-main"><div class="rc-line1">'+(a.kind==='مطعم'?'🍽️':'🛵')+' '+escHtml(a.title)+'</div><div class="rc-line2">'+escHtml(a.date||'')+' '+escHtml(a.time||'')+' · '+a.count+' أوردر</div></div>'
+  return '<div class="receipt-row"><div class="rc-main"><div class="rc-line1">'+(a.kind==='مطعم'?'🍽️':a.kind==='خدمات مطعم'?'🧾':'🛵')+' '+escHtml(a.title)+'</div><div class="rc-line2">'+escHtml(a.date||'')+' '+escHtml(a.time||'')+' · '+a.count+' أوردر</div></div>'
   +'<div class="rc-money"><div>💵 '+a.cash+' ج</div><div style="color:var(--amber)">خدمات '+a.fees+' ج</div><div style="color:'+(a.net>=0?'#6ee7b7':'#fda4af')+'">صافي '+Math.abs(a.net)+' ج</div></div>'
   +(can('restore_archive')?'<button class="btn btn-cyan btn-sm" data-action="restore-archive" data-id="'+a.id+'">استرجاع ↩️</button>':'')+'</div>'}).join('');
  if(state.archive.length>state.limit)html+='<button class="btn btn-ghost btn-lg" data-action="show-more">عرض المزيد</button>';
@@ -570,6 +608,7 @@ function renderMyEntity(){const u=state.user;const area=document.getElementById(
  if(!e){area.innerHTML='<div class="empty-state"><div class="big">⚠️</div>الحساب ده مش مربوط بـ'+(isRest?'مطعم':'طيار')+' — كلم المدير</div>';return}
  const st=isRest?calcRestStats(u.entity_id):calcRiderStats(u.entity_id);
  let html='<div class="detail-head"><div class="detail-title">'+(isRest?'🍽️ ':'🛵 ')+escHtml(e.name)+'</div><button class="btn btn-emerald btn-sm" data-action="wa-my">مشاركة الكشف 💬</button></div>';
+ if(isRest&&st.period)html+='<div class="section-title">'+periodLine(e)+' · خدمات متراكمة '+st.feeTotal+' ج.م ('+st.feeCount+' أوردر)</div>';
  const pending=st.active.filter(function(o){return o.status==='pending'});
  const done=st.active.filter(function(o){return o.status!=='pending'});
  if(!isRest&&pending.length){html+='<div class="section-title">🛵 أوردرات في الطريق ('+pending.length+')</div>'+pending.map(function(o){return receiptRowHtml(o,'rider')}).join('')}
@@ -641,14 +680,26 @@ function openEntityModal(kind,editId){document.getElementById('entKind').value=k
  document.getElementById('entPhone').value=e?(e.phone||''):'';
  document.getElementById('entZones').value=e&&!isRest?(e.zones||''):'';
  document.getElementById('entFee').value=e?(isRest?(e.defFee==null?'':e.defFee):(e.defRiderFee==null?'':e.defRiderFee)):'';
+ document.getElementById('entPeriodWrap').style.display=isRest?'':'none';
+ if(isRest){const pd=e&&e.periodDays>0?e.periodDays:0;const std=[7,10,15,30];document.getElementById('entPeriod').value=std.indexOf(pd)>=0?String(pd):(pd?'c':'0');
+  document.getElementById('entPeriodDays').style.display=(pd&&std.indexOf(pd)<0)?'':'none';document.getElementById('entPeriodDays').value=pd&&std.indexOf(pd)<0?pd:'';
+  const st0=e&&e.periodStart>0?e.periodStart:(e?(oldestActiveTs(e.id)||Date.now()):Date.now());const d0=new Date(st0);
+  document.getElementById('entPeriodStart').value=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+String(d0.getDate()).padStart(2,'0')}
  document.getElementById('entityModal').classList.add('open')}
+function readPeriod(){const v=document.getElementById('entPeriod').value;let days=v==='c'?Math.floor(Number(document.getElementById('entPeriodDays').value)):Number(v);if(!(days>0))days=0;if(days>365)days=365;
+ let start=0;if(days){const ds=document.getElementById('entPeriodStart').value;if(ds){const p=ds.split('-');start=new Date(Number(p[0]),Number(p[1])-1,Number(p[2])).getTime()}if(!start)start=startOfDay(Date.now())}
+ return{days:days,start:start}}
 function saveEntity(){const kind=document.getElementById('entKind').value;const editId=document.getElementById('entEditId').value;const isRest=kind==='rest';
  if(isRest&&!can('manage_rest'))return;if(!isRest&&!can('manage_rider'))return;
  const name=document.getElementById('entName').value.trim();if(!name){showToast('اكتب الاسم الأول',false);return}
  const phone=document.getElementById('entPhone').value.trim();const feeRaw=document.getElementById('entFee').value.trim();
  const fee=feeRaw===''?null:roundMoney(Number(feeRaw.replace(',','.')));
- if(isRest){if(editId){const r=state.restaurants.find(function(x){return x.id===editId});if(r)Object.assign(r,{name:name,phone:phone,defFee:fee})}
-  else state.restaurants.push({id:newId('r_'),name:name,phone:phone,defFee:fee})}
+ if(isRest){const pp=readPeriod();if(editId){const r=state.restaurants.find(function(x){return x.id===editId});
+   if(r){const wasP=r.periodDays>0;
+    if(wasP&&!pp.days&&calcRestStats(editId).feeCount>0){showToast('اقفل الخدمات المتراكمة الأول قبل ما ترجع للحساب اليومي',false);return}
+    if(!wasP&&pp.days){state.orders.forEach(function(o){if(o.restId===editId&&o.restSettled)o.feeSettled=true})}
+    Object.assign(r,{name:name,phone:phone,defFee:fee,periodDays:pp.days,periodStart:pp.days?pp.start:0})}}
+  else state.restaurants.push({id:newId('r_'),name:name,phone:phone,defFee:fee,periodDays:pp.days,periodStart:pp.days?pp.start:0})}
  else{const zones=document.getElementById('entZones').value.trim();
   if(editId){const d=state.riders.find(function(x){return x.id===editId});if(d)Object.assign(d,{name:name,phone:phone,zones:zones,defRiderFee:fee})}
   else state.riders.push({id:newId('d_'),name:name,phone:phone,zones:zones,defRiderFee:fee})}
@@ -701,6 +752,7 @@ document.addEventListener('click',function(ev){const el=ev.target.closest('[data
   case 'edit-rider':openEntityModal('rider',id);break;
   case 'save-entity':saveEntity();break;
   case 'close-modal':document.getElementById(el.getAttribute('data-modal')).classList.remove('open');break;
+  case 'close-fees':closeRestaurantFees(id);break;
   case 'close-entity':if(el.getAttribute('data-kind')==='rest')closeRestaurantAccount(id);else closeRiderAccount(id);break;
   case 'close-all':closeAllAccounts();break;
   case 'restore-archive':restoreArchiveItem(id);break;
@@ -724,7 +776,8 @@ document.addEventListener('input',function(ev){if(ev.target.id==='entitySearchIn
  if(ev.target.id==='rcZone')renderRiderOptions();
  if(ev.target.id==='rcFee'||ev.target.id==='rcRiderFee')updateProfitPreview();
  if(ev.target.id==='rcRestId'||ev.target.id==='rcRiderId')updateFeeDefaults()});
-document.addEventListener('change',function(ev){if(ev.target.id==='uRole')refreshUserRoleFields(document.getElementById('uEditName').value);
+document.addEventListener('change',function(ev){if(ev.target.id==='entPeriod')document.getElementById('entPeriodDays').style.display=ev.target.value==='c'?'':'none';
+ if(ev.target.id==='uRole')refreshUserRoleFields(document.getElementById('uEditName').value);
  if(ev.target.id==='importBackupInput'&&ev.target.files.length)importBackupFile(ev.target.files[0])});
 document.getElementById('loginForm').addEventListener('submit',function(ev){ev.preventDefault();doLogin(document.getElementById('authUser').value,document.getElementById('authPass').value,false)});
 /* ---------- boot ---------- */
