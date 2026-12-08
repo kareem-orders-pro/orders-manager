@@ -654,7 +654,7 @@ function saveReceipt(){if(!can('add_receipt')&&!document.getElementById('rcId').
  const feeIn=readMoney('rcFee'),rfIn=readMoney('rcRiderFee');
  if(feeIn.empty||feeIn.invalid||feeIn.negative){showToast('اكتب قيمة الخدمة كاملة صح',false);return}
  if(rfIn.empty||rfIn.invalid||rfIn.negative){showToast('اكتب خدمة الطيار بالجنيه',false);return}
- if(rfIn.value>feeIn.value){showToast('خدمة الطيار أكبر من الخدمة كاملة — راجع الأرقام',false);return}
+
  let cash=0;if(state.payType==='cash'){const c=readMoney('rcCashAmount');if(c.empty||c.invalid||c.negative){showToast('اكتب مبلغ الريسيت كاش صح',false);return}cash=c.value}
  const status=document.getElementById('rcStatus').value==='pending'?'pending':'delivered';
  if(id){const idx=state.orders.findIndex(function(x){return x.id===id});
